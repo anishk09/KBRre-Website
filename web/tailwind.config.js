@@ -9,30 +9,38 @@ module.exports = {
     extend: {
       colors: {
         brand: {
+          // "blue" kept as the token name (role-preserving). This token is consumed both as
+          // full-opacity readable text (nav links, labels, button text) AND as low-opacity
+          // hairline borders (e.g. border-brand-blue/10) — it needs to stay dark/legible for
+          // the former; the latter looks fine at any base hue once opacity-reduced.
           blue: {
-            DEFAULT: '#1E3A5F',
-            light: '#2E5280',
-            dark: '#0F2440',
+            DEFAULT: '#3A3835',
+            light: '#53504B',
+            dark: '#0A0A0C',
           },
           gold: {
-            DEFAULT: '#C9A962',
-            light: '#D9C48A',
-            dark: '#A88842',
+            DEFAULT: '#C5A880',
+            light: '#D9C4A4',
+            dark: '#A98A5E',
           },
           dark: {
-            DEFAULT: '#1A1A1A',
-            light: '#2D2D2D',
-            muted: '#4A4A4A',
+            DEFAULT: '#0A0A0C',
+            light: '#1C1C1E',
+            muted: '#6B6963',
+          },
+          alabaster: {
+            DEFAULT: '#F6F5F2',
+            dim: '#EDEBE5',
           },
         },
       },
       fontFamily: {
-        sans: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
       },
       boxShadow: {
-        premium: '0 4px 24px -4px rgba(30, 58, 95, 0.12)',
-        'premium-lg': '0 12px 48px -8px rgba(30, 58, 95, 0.18)',
+        premium: '0 1px 0 rgba(10, 10, 12, 0.04)',
+        'premium-lg': '0 1px 0 rgba(10, 10, 12, 0.06)',
       },
       letterSpacing: {
         luxury: '0.08em',

@@ -2,80 +2,24 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
+import { HERO_HEADLINE, HERO_SUBHEADLINE } from '@/data/hero-copy';
 import { siteConfig } from '@/data/site-config';
 import type { Property } from '@/types/property';
 
+import { HeroIndexBar } from './hero-index-bar';
+
 const PLACEHOLDER_IMAGE = '/KBR1.png';
 const ROTATION_MS = 5000;
-const HERO_MIN_HEIGHT = 'min-h-[calc(100dvh-4rem)] md:min-h-[calc(100dvh-6rem)]';
+const DESKTOP_HERO_MIN_HEIGHT = 'min-h-[calc(100dvh-6rem)]';
 
-const BRAND_HEADLINE = 'Architecting Institutional Value.';
-const BRAND_SUBHEADLINE =
-  'A diversified real estate holdings company focused on residential and commercial properties, long-term ownership, and sustainable growth.';
-
-function HeroBrandContent() {
-  return (
-    <div className="relative z-20 mx-auto flex min-h-full w-full flex-1 max-w-7xl flex-col justify-center px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-20 lg:px-8">
-      <div className="divider-gold" />
-      <p className="mt-6 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
-        {siteConfig.brand.tagline}
-      </p>
-      <h1 className="mt-4 font-serif text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:whitespace-nowrap lg:text-5xl">
-        {BRAND_HEADLINE}
-      </h1>
-      <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-xl">
-        {BRAND_SUBHEADLINE}
-      </p>
-      <div className="mt-8 flex flex-wrap gap-4 sm:mt-10">
-        <Link href="/properties" className="btn-gold">
-          View Properties
-        </Link>
-        <Link href="/contact#contact-form" className="btn-ghost-light">
-          Get in Touch
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function DefaultHero() {
-  return (
-    <section className={`relative flex w-full flex-1 flex-col overflow-hidden ${HERO_MIN_HEIGHT}`}>
-      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
-      <Image
-        src={PLACEHOLDER_IMAGE}
-        alt="Commercial property entrance"
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 z-0 h-full w-full object-cover"
-        unoptimized
-      />
-      <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(15,36,64,0.92)_0%,rgba(15,36,64,0.55)_28%,rgba(15,36,64,0)_60%)]" />
-      <div
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/40 via-transparent to-transparent"
-        aria-hidden="true"
-      />
-      <HeroBrandContent />
-    </section>
-  );
-}
-
-type HeroSliderProps = {
-  slides: Property[];
-};
-
-export default function HeroSlider({ slides }: HeroSliderProps) {
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const slideCountRef = useRef(0);
-
+function sortSlideDeck(slides: Property[]): Property[] {
   const rawFilteredSlides = Array.isArray(slides)
     ? slides.filter((slide) => slide?.imageUrl && slide.imageUrl.trim() !== '')
     : [];
 
-  const slideDeck = [...rawFilteredSlides].sort((a, b) => {
+  return [...rawFilteredSlides].sort((a, b) => {
     const stateA = (a?.state || '').toUpperCase().trim();
     const stateB = (b?.state || '').toUpperCase().trim();
 
@@ -90,51 +34,133 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
     if (isAR_B && !isAR_A) return 1;
     return 0;
   });
+}
 
-  slideCountRef.current = slideDeck.length;
+type MobileHeroSectionProps = {
+  slides: Property[];
+};
 
+export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
+  const slideDeck = useMemo(() => sortSlideDeck(slides), [slides]);
+  const flagshipSlide = slideDeck[0] ?? null;
+  const flagshipImage =
+    flagshipSlide?.imageUrl && flagshipSlide.imageUrl.trim() !== ''
+      ? flagshipSlide.imageUrl
+      : PLACEHOLDER_IMAGE;
+
+  return (
+    <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
+      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+      <Image
+        src={flagshipImage}
+        alt={flagshipSlide?.title || 'Flagship commercial property'}
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+        unoptimized
+      />
+
+      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-brand-blue-dark/95 via-brand-blue-dark/65 to-black/85" />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/50 via-transparent to-transparent"
+        aria-hidden="true"
+      />
+
+      <div className="absolute bottom-24 left-6 right-6 z-10 min-w-0 max-w-full">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+          {siteConfig.brand.tagline}
+        </p>
+        <h1 className="mt-4 max-w-full break-words font-serif text-2xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+          {HERO_HEADLINE}
+        </h1>
+        <p className="mt-5 max-w-full text-sm leading-relaxed text-white/80 line-clamp-4 sm:line-clamp-none">
+          {HERO_SUBHEADLINE}
+        </p>
+
+        <div className="mt-6 flex flex-col gap-2">
+          <Link href="/properties" className="btn-gold w-full">
+            View Properties
+          </Link>
+          <Link href="/contact#contact-form" className="btn-ghost-light w-full">
+            Get in Touch
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DesktopHeroBrandContent() {
+  return (
+    <div className="relative z-20 mx-auto flex min-h-full w-full flex-1 max-w-7xl flex-col justify-center px-4 pb-24 pt-16 sm:px-6 sm:pb-32 sm:pt-20 lg:px-8">
+      <div className="divider-gold" />
+      <p className="mt-6 text-xs font-semibold uppercase tracking-luxury text-brand-gold [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
+        {siteConfig.brand.tagline}
+      </p>
+      <h1 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-[1.05] tracking-tight text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.5)] sm:text-5xl lg:text-6xl">
+        {HERO_HEADLINE}
+      </h1>
+      <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)] sm:text-xl">
+        {HERO_SUBHEADLINE}
+      </p>
+      <div className="mt-8 flex flex-wrap gap-4 sm:mt-10">
+        <Link href="/properties" className="btn-gold">
+          View Properties
+        </Link>
+        <Link href="/contact#contact-form" className="btn-ghost-light">
+          Get in Touch
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+type DesktopHeroCarouselProps = {
+  slideDeck: Property[];
+};
+
+function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+
+  // Reset to the first slide whenever the deck itself changes (new data load).
+  useEffect(() => {
+    setCurrentSlideIndex(0);
+  }, [slideDeck]);
+
+  // A fresh timeout on every index change means both auto-advance AND a manual
+  // hover/click selection (via setCurrentSlideIndex from the index bar) restart
+  // the same rotation clock, so a deliberate selection never gets immediately
+  // overridden by the next auto-tick.
   useEffect(() => {
     if (slideDeck.length <= 1) {
       return;
     }
 
-    setCurrentSlideIndex(0);
-
-    const timer = setInterval(() => {
-      setCurrentSlideIndex((prevIndex) => {
-        const count = slideCountRef.current;
-        if (count <= 1) {
-          return prevIndex;
-        }
-        return (prevIndex + 1) % count;
-      });
+    const timer = setTimeout(() => {
+      setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % slideDeck.length);
     }, ROTATION_MS);
 
-    return () => clearInterval(timer);
-  }, [slideDeck.length]);
-
-  if (slideDeck.length === 0) {
-    return <DefaultHero />;
-  }
+    return () => clearTimeout(timer);
+  }, [currentSlideIndex, slideDeck.length]);
 
   const activeIndex = currentSlideIndex % slideDeck.length;
-  const activeSlide = slideDeck[activeIndex];
 
   return (
-    <section className={`relative flex w-full flex-1 flex-col overflow-hidden ${HERO_MIN_HEIGHT}`}>
+    <section
+      className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
+    >
       <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
       {slideDeck.map((slide, index) => {
         const isActive = index === activeIndex;
         const backgroundSrc =
-          slide?.imageUrl && slide.imageUrl.trim() !== ''
-            ? slide.imageUrl
-            : PLACEHOLDER_IMAGE;
+          slide?.imageUrl && slide.imageUrl.trim() !== '' ? slide.imageUrl : PLACEHOLDER_IMAGE;
 
         return (
           <div
             key={slide.id || `slide-${index}`}
             aria-hidden={!isActive}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-in-out ${
               isActive ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -144,36 +170,78 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
               fill
               priority={index === 0}
               sizes="100vw"
-              className="absolute inset-0 h-full w-full object-cover"
+              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[12000ms] ease-out ${
+                isActive ? 'scale-105' : 'scale-100'
+              }`}
               unoptimized
             />
           </div>
         );
       })}
 
-      <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(15,36,64,0.92)_0%,rgba(15,36,64,0.55)_28%,rgba(15,36,64,0)_60%)]" />
+      <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(10,10,12,0.9)_0%,rgba(10,10,12,0.55)_28%,rgba(10,10,12,0.3)_60%,rgba(10,10,12,0.4)_100%)]" />
+      <div
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
+        aria-hidden="true"
+      />
+      {/* Soft top vignette so the navbar always has legible contrast, without a visible
+          seam — fades gradually over a tall distance rather than a hard-edged band. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-80 bg-gradient-to-b from-black/60 via-black/15 to-transparent"
+        aria-hidden="true"
+      />
+
+      <DesktopHeroBrandContent />
+      <HeroIndexBar
+        slideDeck={slideDeck}
+        activeIndex={activeIndex}
+        rotationMs={ROTATION_MS}
+        onSelect={setCurrentSlideIndex}
+      />
+    </section>
+  );
+}
+
+function DesktopDefaultHero() {
+  return (
+    <section
+      className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
+    >
+      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+      <Image
+        src={PLACEHOLDER_IMAGE}
+        alt="Commercial property entrance"
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+        unoptimized
+      />
+      <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(10,10,12,0.9)_0%,rgba(10,10,12,0.55)_28%,rgba(10,10,12,0.3)_60%)]" />
       <div
         className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/40 via-transparent to-transparent"
         aria-hidden="true"
       />
-
-      <HeroBrandContent />
-
-      <div className="absolute bottom-4 left-4 right-4 z-20 min-h-[90px] rounded-sm border-l-2 border-brand-gold bg-brand-blue-dark/70 p-4 text-left shadow-2xl ring-1 ring-white/10 backdrop-blur-md sm:bottom-8 sm:left-auto sm:right-8 sm:min-w-[260px] sm:max-w-sm sm:p-5">
-        {activeSlide ? (
-          <div key={activeIndex} className="opacity-100 transition-opacity duration-500">
-            <h4 className="mb-1.5 font-sans text-lg font-semibold leading-snug tracking-tight text-white sm:text-xl">
-              {activeSlide.title || 'KBR Holding'}
-            </h4>
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              {activeSlide.type || 'Asset'} · {activeSlide.city || ''},{' '}
-              {activeSlide.state || ''}
-            </p>
-          </div>
-        ) : (
-          <div className="text-sm text-white/50">Loading portfolio…</div>
-        )}
-      </div>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-80 bg-gradient-to-b from-black/60 via-black/15 to-transparent"
+        aria-hidden="true"
+      />
+      <DesktopHeroBrandContent />
     </section>
   );
+}
+
+type HeroSliderProps = {
+  slides: Property[];
+};
+
+/** Desktop-only hero carousel. Mobile hero is composed separately via MobileHeroSection. */
+export default function HeroSlider({ slides }: HeroSliderProps) {
+  const slideDeck = useMemo(() => sortSlideDeck(slides), [slides]);
+
+  if (slideDeck.length === 0) {
+    return <DesktopDefaultHero />;
+  }
+
+  return <DesktopHeroCarousel slideDeck={slideDeck} />;
 }

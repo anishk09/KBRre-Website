@@ -1,79 +1,98 @@
-import Link from 'next/link';
-
-import HeroSlider from '@/components/home/hero-slider';
-import { PropertyCard } from '@/components/properties/property-card';
+import { CollectionSection } from '@/components/home/collection-section';
+import HeroSlider, { MobileHeroSection } from '@/components/home/hero-slider';
+import { MetricsStrip } from '@/components/home/metrics-strip';
+import { ThesisSection } from '@/components/home/thesis-section';
+import { MobileAppRail } from '@/components/mobile/mobile-app-rail';
 import {
-  fetchFeaturedListings,
-  fetchListings,
-  fetchPortfolios,
-  LISTINGS_REVALIDATE_SECONDS,
-} from '@/lib/fetch-listings';
-import type { Property } from '@/types/property';
+  buildPropertyMetrics,
+  formatPropertyLocation,
+  MobileImmersivePanel,
+  MobileSectionIntroPanel,
+} from '@/components/mobile/mobile-immersive-panel';
+import { fetchFeaturedListings, fetchListings, fetchPortfolios } from '@/lib/fetch-listings';
+import { buildPortfolioMetrics } from '@/lib/portfolio-stats';
+import type { Property, PropertyPortfolios } from '@/types/property';
 
-export const revalidate = LISTINGS_REVALIDATE_SECONDS;
+export const dynamic = 'force-dynamic';
+
+/** The full, uncapped list lives on /properties — the home page only teases a subset. */
+const HOME_PAGE_LISTING_CAP = 10;
+
+const EMPTY_PORTFOLIOS: PropertyPortfolios = {
+  commercial: [],
+  residential: [],
+  pipeline: [],
+};
 
 export default async function HomePage() {
   let commercialSlides: Property[] = [];
   let featuredListings: Property[] = [];
+  let portfolios: PropertyPortfolios = EMPTY_PORTFOLIOS;
 
   try {
-    const portfolios = await fetchPortfolios();
+    portfolios = await fetchPortfolios();
 
     commercialSlides = portfolios?.commercial || [];
     if (commercialSlides.length === 0) {
-      const allListings = await fetchListings();
+      // Reuse the portfolios already fetched above instead of hitting Google Sheets again.
+      const allListings = await fetchListings(portfolios);
       commercialSlides = allListings.filter(
         (p) => p.portfolio === 'commercial' || p.type.toLowerCase() !== 'residential',
       );
     }
 
-    featuredListings = await fetchFeaturedListings();
+    featuredListings = await fetchFeaturedListings(portfolios);
   } catch (error) {
     console.error('Homepage portfolio fetch failed:', error);
     commercialSlides = [];
     featuredListings = [];
+    portfolios = EMPTY_PORTFOLIOS;
   }
+
+  // Home page teases a capped subset; the full, uncapped portfolio lives on /properties.
+  commercialSlides = commercialSlides.slice(0, HOME_PAGE_LISTING_CAP);
+  featuredListings = featuredListings.slice(0, HOME_PAGE_LISTING_CAP);
+
+  const metrics = buildPortfolioMetrics(portfolios);
 
   return (
     <div className="relative flex w-full max-w-full flex-1 flex-col overflow-x-hidden">
-      <HeroSlider slides={commercialSlides} />
+      {/* Mobile: viewport-locking native app rail */}
+      <MobileAppRail>
+        <MobileHeroSection slides={commercialSlides} />
+        {featuredListings.length > 0 && (
+          <>
+            <MobileSectionIntroPanel
+              overline="Featured Listings"
+              title="Curated Portfolio"
+              count={featuredListings.length}
+            />
+            {featuredListings.map((property, index) => (
+              <MobileImmersivePanel
+                key={property.id}
+                imageUrl={property.imageUrl ?? ''}
+                imageAlt={property.title}
+                overline={property.type || 'Asset'}
+                title={property.title}
+                description={formatPropertyLocation(property, 'city-state') || undefined}
+                metrics={buildPropertyMetrics(property)}
+                href={`/properties/${property.id}`}
+                inquiryProperty={property}
+                priority={index === 0}
+              />
+            ))}
+          </>
+        )}
+      </MobileAppRail>
 
-      {featuredListings.length > 0 && (
-        <section className="section-navy py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="divider-gold" />
-            <p className="mt-6 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
-              Featured Listings
-            </p>
-            <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
-              Curated Portfolio
-            </h2>
+      {/* Desktop: unchanged editorial layout */}
+      <div className="hidden md:flex md:flex-1 md:flex-col">
+        <HeroSlider slides={commercialSlides} />
 
-            {/* Mobile: horizontal swipe rail with a peek of the next card */}
-            <ul className="snap-carousel -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 sm:hidden">
-              {featuredListings.map((property) => (
-                <li key={property.id} className="w-[84vw] shrink-0 snap-center">
-                  <PropertyCard property={property} />
-                </li>
-              ))}
-            </ul>
-
-            {/* Tablet and desktop: standard grid */}
-            <ul className="mt-10 hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3">
-              {featuredListings.map((property) => (
-                <li key={property.id}>
-                  <PropertyCard property={property} />
-                </li>
-              ))}
-            </ul>
-            <div className="mt-12">
-              <Link href="/properties" className="btn-gold">
-                View Full Portfolio
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+        <ThesisSection />
+        <MetricsStrip metrics={metrics} />
+        <CollectionSection properties={featuredListings} />
+      </div>
     </div>
   );
 }

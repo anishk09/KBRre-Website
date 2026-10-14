@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { LegalPageLayout } from '@/components/layout/legal-page-layout';
 import { siteConfig } from '@/data/site-config';
+import { toTelHref } from '@/lib/format-phone';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -77,7 +78,7 @@ export default function PrivacyPage() {
         Depending on your location, you may have certain rights regarding your personal data. If you
         have questions or comments about this policy, or wish to update or remove your information,
         please contact our business line at{' '}
-        <a href={`tel:${siteConfig.contact.phone.replace(/\D/g, '')}`}>
+        <a href={toTelHref(siteConfig.contact.phone)}>
           {siteConfig.contact.phone}
         </a>{' '}
         or visit us at {siteConfig.contact.address}.

@@ -14,24 +14,37 @@ const SHEET_PUBLISH_BASE =
 export const COMMERCIAL_HOLDINGS_GID = 1;
 /** Google Sheet tab: Residential Holdings */
 export const RESIDENTIAL_HOLDINGS_GID = 2;
-
-/** Inclusive row window per tab (row 1 = header). */
-export const COMMERCIAL_SHEET_ROW_START = 2;
-export const COMMERCIAL_SHEET_ROW_END = 15;
-export const RESIDENTIAL_SHEET_ROW_START = 2;
-export const RESIDENTIAL_SHEET_ROW_END = 11;
+/** Google Sheet tab: Future Projects */
+export const FUTURE_PROJECTS_GID = 451720455;
 
 /** Legacy export kept for reference; prefer tab-specific gids above. */
 export const LISTINGS_CSV_URL = `${SHEET_PUBLISH_BASE}/pub?gid=${COMMERCIAL_HOLDINGS_GID}&single=true&output=csv`;
 
-/** ISR cache window: revalidate listing data every 10 minutes. */
-export const LISTINGS_REVALIDATE_SECONDS = 600;
-
 const FETCH_TIMEOUT_MS = 15_000;
+
+/** Local public assets for pipeline rows (sheet may reference outdated paths). */
+const PIPELINE_IMAGE_OVERRIDES: Record<string, string> = {
+  'kbr-pipeline-01': '/images/shawnee-site-plan.jpg',
+};
+
+function resolveImageUrl(id: string, imageUrl: string, portfolio: PortfolioType): string {
+  const pipelineOverride = PIPELINE_IMAGE_OVERRIDES[id?.trim() ?? ''];
+  if (portfolio === 'pipeline' && pipelineOverride) {
+    return pipelineOverride;
+  }
+
+  const normalized = imageUrl.trim();
+  if (normalized === '/images/shawnee-pad-site-plan.jpg') {
+    return '/images/shawnee-site-plan.jpg';
+  }
+
+  return normalized;
+}
 
 const EMPTY_PORTFOLIOS: PropertyPortfolios = {
   commercial: [],
   residential: [],
+  pipeline: [],
 };
 
 function buildSheetCsvUrl(gid: number): string {
@@ -77,7 +90,24 @@ function normalizePropertyRow(raw: Record<string, string | undefined>): Property
     status: normalized.status ?? '',
     imageUrl: normalized.imageurl ?? normalized.image_url ?? '',
     featured: normalized.featured ?? '',
+    description: normalized.description ?? '',
   };
+}
+
+function formatEstimatedValueDisplay(
+  row: PropertyRow,
+  parsedPrice: number,
+): string {
+  const raw = row.estimatedValue?.trim();
+  if (raw) {
+    return raw;
+  }
+
+  if (parsedPrice > 0) {
+    return `$${parsedPrice.toLocaleString()}`;
+  }
+
+  return '';
 }
 
 function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property | null {
@@ -89,13 +119,14 @@ function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property 
   }
 
   const priceRaw = row.estimatedValue ?? row.price ?? '';
+  const parsedPrice = parseNumber(priceRaw);
 
   return {
     id,
     title,
     status: row.status?.trim() ?? '',
     type: row.type?.trim() ?? '',
-    price: parseNumber(priceRaw),
+    price: parsedPrice,
     street: row.street?.trim() ?? '',
     city: row.city?.trim() ?? '',
     state: row.state?.trim() ?? '',
@@ -103,17 +134,12 @@ function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property 
     sqFt: parseNumber(row.sqFt),
     beds: parseNumber(row.beds),
     baths: parseNumber(row.baths),
-    imageUrl: row.imageUrl?.trim() ?? '',
+    imageUrl: resolveImageUrl(id, row.imageUrl?.trim() ?? '', portfolio),
     featured: parseBoolean(row.featured),
+    description: row.description?.trim() ?? '',
+    estimatedValue: formatEstimatedValueDisplay(row, parsedPrice),
     portfolio,
   };
-}
-
-function sliceSheetRows<T>(rows: T[], rowStart: number, rowEnd: number): T[] {
-  const startIndex = rowStart - 2;
-  const endIndex = rowEnd - 1;
-
-  return rows.slice(startIndex, endIndex);
 }
 
 function sortPropertiesByPrice(properties: Property[]): Property[] {
@@ -128,14 +154,15 @@ function sortPropertiesByPrice(properties: Property[]): Property[] {
   });
 }
 
-async function fetchSheetRows(
-  gid: number,
-  rowStart: number,
-  rowEnd: number,
-): Promise<Record<string, string>[]> {
+/**
+ * Fetches every data row from a published sheet tab (no artificial row cap — a tab
+ * can grow indefinitely and new rows show up automatically; `parsePropertyRow` is
+ * what filters out incomplete/blank rows downstream, not a row-count window).
+ */
+async function fetchSheetRows(gid: number): Promise<Record<string, string>[]> {
   try {
     const response = await fetch(buildSheetCsvUrl(gid), {
-      next: { revalidate: LISTINGS_REVALIDATE_SECONDS },
+      cache: 'no-store',
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
 
@@ -154,11 +181,7 @@ async function fetchSheetRows(
       console.error(`CSV parse errors for gid=${gid}:`, errors);
     }
 
-    if (!Array.isArray(data) || data.length === 0) {
-      return [];
-    }
-
-    return sliceSheetRows(data, rowStart, rowEnd);
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error(`Unable to load sheet gid=${gid}:`, error);
     return [];
@@ -176,27 +199,42 @@ function parsePortfolioRows(
   return sortPropertiesByPrice(properties);
 }
 
+async function fetchPipelineRows(): Promise<Record<string, string>[]> {
+  return fetchSheetRows(FUTURE_PROJECTS_GID);
+}
+
+export async function fetchPipeline(): Promise<Property[]> {
+  try {
+    const pipelineRows = await fetchPipelineRows();
+    return parsePortfolioRows(
+      Array.isArray(pipelineRows) ? pipelineRows : [],
+      'pipeline',
+    );
+  } catch (error) {
+    console.error('Unable to load development pipeline from Google Sheets:', error);
+    return [];
+  }
+}
+
 export async function fetchPortfolios(): Promise<PropertyPortfolios> {
   try {
-    const [commercialRows, residentialRows] = await Promise.all([
-      fetchSheetRows(
-        COMMERCIAL_HOLDINGS_GID,
-        COMMERCIAL_SHEET_ROW_START,
-        COMMERCIAL_SHEET_ROW_END,
-      ),
-      fetchSheetRows(
-        RESIDENTIAL_HOLDINGS_GID,
-        RESIDENTIAL_SHEET_ROW_START,
-        RESIDENTIAL_SHEET_ROW_END,
-      ),
+    const [commercialRows, residentialRows, pipelineRows] = await Promise.all([
+      fetchSheetRows(COMMERCIAL_HOLDINGS_GID),
+      fetchSheetRows(RESIDENTIAL_HOLDINGS_GID),
+      fetchPipelineRows().catch(() => []),
     ]);
 
     const commercialArray = parsePortfolioRows(commercialRows, 'commercial');
     const residentialArray = parsePortfolioRows(residentialRows, 'residential');
+    const pipelineArray = parsePortfolioRows(
+      Array.isArray(pipelineRows) ? pipelineRows : [],
+      'pipeline',
+    );
 
     return {
       commercial: commercialArray,
       residential: residentialArray,
+      pipeline: pipelineArray,
     };
   } catch (error) {
     console.error('Unable to load property portfolios from Google Sheets:', error);
@@ -204,16 +242,21 @@ export async function fetchPortfolios(): Promise<PropertyPortfolios> {
   }
 }
 
-export async function fetchListings(): Promise<Property[]> {
-  const portfolios = await fetchPortfolios();
-  return sortPropertiesByPrice([
-    ...portfolios.commercial,
-    ...portfolios.residential,
-  ]);
+function combineListings(portfolios: PropertyPortfolios): Property[] {
+  return sortPropertiesByPrice([...portfolios.commercial, ...portfolios.residential]);
 }
 
-export async function fetchFeaturedListings(): Promise<Property[]> {
-  const listings = await fetchListings();
+export async function fetchListings(portfolios?: PropertyPortfolios): Promise<Property[]> {
+  return combineListings(portfolios ?? (await fetchPortfolios()));
+}
+
+/**
+ * Accepts already-fetched portfolios when the caller has them (e.g. the home page,
+ * which already calls `fetchPortfolios()` once) to avoid a redundant round trip to
+ * Google Sheets for the same data.
+ */
+export async function fetchFeaturedListings(portfolios?: PropertyPortfolios): Promise<Property[]> {
+  const listings = await fetchListings(portfolios);
   return listings.filter((listing) => listing.featured);
 }
 

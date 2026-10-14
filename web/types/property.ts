@@ -15,9 +15,10 @@ export interface PropertyRow {
   status?: string;
   imageUrl?: string;
   featured?: string;
+  description?: string;
 }
 
-export type PortfolioType = 'commercial' | 'residential';
+export type PortfolioType = 'commercial' | 'residential' | 'pipeline';
 
 /** Parsed property with numeric fields coerced from the sheet. */
 export interface Property {
@@ -36,9 +37,13 @@ export interface Property {
   imageUrl: string;
   featured: boolean;
   portfolio: PortfolioType;
+  description?: string;
+  /** Display-ready estimated value from the sheet (string or formatted fallback). */
+  estimatedValue?: string;
 }
 
 export type PropertyPortfolios = {
   commercial: Property[];
   residential: Property[];
+  pipeline: Property[];
 };

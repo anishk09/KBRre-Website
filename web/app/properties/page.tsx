@@ -1,12 +1,20 @@
 import { InteriorPageShell } from '@/components/layout/interior-page-shell';
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
-import { PropertyPortfolioGrid } from '@/components/properties/property-portfolio-grid';
+import { MobileAppRail } from '@/components/mobile/mobile-app-rail';
+import {
+  MobilePortfolioSnapRail,
+  PropertyPortfolioGrid,
+} from '@/components/properties/property-portfolio-grid';
+import { PROPERTIES_PAGE_INTRO } from '@/data/hero-copy';
 import { fetchPortfolios } from '@/lib/fetch-listings';
 import type { PropertyPortfolios } from '@/types/property';
+
+export const dynamic = 'force-dynamic';
 
 const EMPTY_PORTFOLIOS: PropertyPortfolios = {
   commercial: [],
   residential: [],
+  pipeline: [],
 };
 
 type PropertiesPageContentProps = {
@@ -16,16 +24,23 @@ type PropertiesPageContentProps = {
 function PropertiesPageContent({ listings }: PropertiesPageContentProps) {
   return (
     <InteriorPageShell>
-      <section className="mx-auto max-w-7xl px-4 pt-16 pb-32 sm:px-6 md:py-24 lg:px-8">
-      <div className="divider-gold" />
-      <p className="heading-overline mt-6">Portfolio</p>
-      <h1 className="heading-display mt-3">Properties</h1>
-      <p className="mt-4 max-w-2xl text-brand-dark/70">
-        Browse our current offerings. For confidential details, pricing guidance, or
-        private showings, submit an inquiry through our advisory team.
+      {/* Mobile: full-viewport snap rail */}
+      <MobileAppRail>
+        <MobilePortfolioSnapRail listings={listings} />
+      </MobileAppRail>
+
+      {/* Desktop: unchanged layout */}
+      <section className="mx-auto hidden max-w-7xl px-4 py-24 sm:px-6 lg:px-8 md:block">
+        <div className="divider-gold" />
+        <p className="heading-overline mt-6">Portfolio</p>
+        <h1 className="heading-display mt-3">Properties</h1>
+      <p className="mt-4 max-w-2xl text-brand-dark/70">{PROPERTIES_PAGE_INTRO}</p>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-gold">
+        {listings.commercial.length + listings.residential.length} Active Holdings
+        {listings.pipeline.length > 0 && ` · ${listings.pipeline.length} In Pipeline`}
       </p>
 
-      <PropertyPortfolioGrid listings={listings} />
+        <PropertyPortfolioGrid listings={listings} />
       </section>
 
       <MobileCtaBar href="/contact#contact-form" label="Request Details" />

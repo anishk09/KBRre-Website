@@ -1,33 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
 import type { Property } from '@/types/property';
 
 type PropertyCardProps = {
   property: Property;
   locationFields?: 'city-state' | 'full-address';
+  index?: number;
+  onQuickView?: (property: Property) => void;
 };
-
-function PropertyImagePlaceholder({ title }: { title: string }) {
-  return (
-    <div
-      className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-brand-dark/5 via-brand-blue/5 to-brand-gold/10 px-6 text-center"
-      aria-hidden="true"
-    >
-      <div className="rounded-sm border border-brand-blue/15 bg-white/70 px-4 py-3 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-luxury text-brand-blue/70">
-          Property Image
-        </p>
-        <p className="mt-1 font-sans text-sm text-brand-dark/60">{title}</p>
-      </div>
-    </div>
-  );
-}
 
 function MetadataChip({ label, value }: { label: string; value: string }) {
   return (
-    <span className="inline-flex items-center rounded-sm border border-brand-blue/10 bg-brand-dark/[0.03] px-2.5 py-1 text-xs text-brand-dark/75">
+    <span className="inline-flex items-center rounded-none border border-brand-blue/10 bg-brand-dark/[0.03] px-2.5 py-1 text-xs text-brand-dark/75">
       <span className="font-semibold uppercase tracking-wider text-brand-blue/70">{label}</span>
       <span className="ml-1.5 tabular-nums">{value}</span>
     </span>
@@ -37,6 +24,8 @@ function MetadataChip({ label, value }: { label: string; value: string }) {
 export function PropertyCard({
   property,
   locationFields = 'city-state',
+  index,
+  onQuickView,
 }: PropertyCardProps) {
   if (!property?.id) {
     return null;
@@ -78,23 +67,24 @@ export function PropertyCard({
               unoptimized
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-blue-dark/40 via-transparent to-transparent"
+              className="image-scrim"
               aria-hidden="true"
             />
             {status && (
-              <span className="absolute left-4 top-4 rounded-sm bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-luxury text-brand-blue-dark backdrop-blur-sm">
+              <span className="absolute left-4 top-4 rounded-none bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-luxury text-brand-blue-dark backdrop-blur-sm">
                 {status}
               </span>
             )}
           </div>
         ) : (
-          <PropertyImagePlaceholder title={title} />
+          <PropertyImageFallback type={property.type} className="aspect-[4/3]" />
         )}
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
         {property.type && (
           <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold sm:text-xs sm:tracking-luxury">
+            {typeof index === 'number' ? `${String(index + 1).padStart(2, '0')} / ` : ''}
             {property.type}
           </p>
         )}
@@ -124,12 +114,15 @@ export function PropertyCard({
           <Link href={inquiryUrl} className="btn-primary w-full text-center">
             Request Details
           </Link>
-          <Link
-            href={`/properties/${property.id}`}
-            className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-300 hover:text-brand-gold"
-          >
-            View Listing
-          </Link>
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={() => onQuickView(property)}
+              className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-300 hover:text-brand-gold"
+            >
+              Quick View
+            </button>
+          )}
         </div>
       </div>
     </article>

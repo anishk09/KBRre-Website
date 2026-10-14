@@ -1,21 +1,45 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { siteConfig } from '@/data/site-config';
+import type { SiteLink } from '@/data/site-config';
 import { cn } from '@/lib/utils';
+
+import { Logo } from './logo';
+
+function hasSubMenu(link: SiteLink): link is SiteLink & { subMenu: SiteLink[] } {
+  return Array.isArray(link.subMenu) && link.subMenu.length > 0;
+}
+
+function getNavItemKey(link: SiteLink): string {
+  return link.label;
+}
+
+function getSubLinkKey(subLink: SiteLink): string {
+  return `${subLink.label}-${subLink.href}`;
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isHome = pathname === '/';
 
   const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname.startsWith(href);
+    const basePath = href.split('#')[0] || href;
+    if (basePath === '/') return pathname === '/';
+    return pathname.startsWith(basePath);
   };
+
+  const isPropertiesNavActive =
+    pathname === '/properties' ||
+    pathname.startsWith('/properties/') ||
+    pathname === '/pipeline' ||
+    pathname.startsWith('/pipeline/');
+
+  const closeMobileMenu = () => setMobileOpen(false);
 
   // Lock body scroll while the full-screen mobile overlay is open.
   useEffect(() => {
@@ -43,49 +67,67 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full overflow-visible border-b border-brand-blue/10 bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/70">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-8 overflow-visible px-4 md:h-24 md:py-6 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full max-w-full bg-brand-dark">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-8 overflow-x-clip px-4 md:h-24 md:py-6 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group relative block h-10 w-40 shrink-0 overflow-visible bg-transparent md:h-14 md:w-52"
-          onClick={() => setMobileOpen(false)}
+          className="group relative block shrink-0 transition-opacity hover:opacity-80"
+          onClick={closeMobileMenu}
         >
-          <Image
-            src={siteConfig.brand.logo}
-            alt={`${siteConfig.brand.fullName} logo`}
-            fill
-            sizes="208px"
-            className="origin-left -ml-5 scale-[2.5] object-contain object-left transition-opacity group-hover:opacity-90"
-            priority
-          />
+          <Logo variant="light" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-          {siteConfig.navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'rounded-sm px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
-                isActive(link.href)
-                  ? 'text-brand-gold'
-                  : 'text-brand-blue hover:text-brand-gold'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {siteConfig.navLinks.map((link) =>
+            hasSubMenu(link) ? (
+              <div key={getNavItemKey(link)} className="group relative py-2">
+                <button
+                  type="button"
+                  className={cn(
+                    'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
+                    isPropertiesNavActive ? 'text-brand-gold' : 'text-white/80 hover:text-brand-gold'
+                  )}
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  {link.label}
+                </button>
+                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                  {link.subMenu.map((subLink) => (
+                    <Link
+                      key={getSubLinkKey(subLink)}
+                      href={subLink.href}
+                      className="font-sans text-xs font-semibold uppercase tracking-widest text-white/80 transition-colors duration-300 hover:text-brand-gold"
+                    >
+                      {subLink.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={getNavItemKey(link)}
+                href={link.href}
+                className={cn(
+                  'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
+                  isActive(link.href) ? 'text-brand-gold' : 'text-white/80 hover:text-brand-gold'
+                )}
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="hidden md:block">
-          <Link href="/contact#contact-form" className="btn-primary">
+          <Link href="/contact#contact-form" className="btn-gold">
             Get in Touch
           </Link>
         </div>
 
         <button
           type="button"
-          className="relative z-50 inline-flex items-center justify-center rounded-sm p-2 text-brand-blue transition-colors duration-300 hover:bg-brand-blue/5 hover:text-brand-gold md:hidden"
+          className="relative z-50 inline-flex items-center justify-center rounded-none p-2 text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-brand-gold md:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           aria-label="Open menu"
@@ -108,12 +150,26 @@ export function Navbar() {
         </button>
       </div>
 
+      {/* Gradient tail hanging below the solid bar, fading it into the hero photo on the
+          home page only. Extends past the header's own box without affecting its layout
+          height. Multiple stops (rather than a plain two-stop linear fade) decelerate the
+          opacity curve so the falloff reads as a long, soft haze with no perceptible edge.
+          Scales from its top edge, so navigating away retracts it back into the solid bar
+          instead of just popping out of existence. */}
+      <div
+        className={cn(
+          'pointer-events-none absolute inset-x-0 top-full h-48 origin-top bg-[linear-gradient(to_bottom,rgba(10,10,12,1)_0%,rgba(10,10,12,0.55)_25%,rgba(10,10,12,0.22)_50%,rgba(10,10,12,0.07)_75%,rgba(10,10,12,0)_100%)] transition-transform duration-500 ease-in-out sm:h-56',
+          isHome ? 'scale-y-100' : 'scale-y-0'
+        )}
+        aria-hidden="true"
+      />
+
       {/* Full-screen premium mobile overlay */}
       <div
         id="mobile-nav"
         aria-label="Mobile navigation"
         className={cn(
-          'fixed inset-0 z-50 flex h-screen w-full flex-col justify-between bg-white/[0.98] p-6 backdrop-blur-xl transition-[opacity,visibility] duration-300 md:hidden',
+          'fixed inset-0 z-50 flex h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-brand-dark p-6 transition-[opacity,visibility] duration-300 md:hidden',
           mobileOpen
             ? 'visible pointer-events-auto opacity-100'
             : 'invisible pointer-events-none opacity-0'
@@ -121,24 +177,14 @@ export function Navbar() {
         aria-hidden={!mobileOpen}
       >
         <div className="relative z-50 flex h-16 items-center justify-between">
-          <Link
-            href="/"
-            className="relative block h-10 w-40 overflow-visible"
-            onClick={() => setMobileOpen(false)}
-          >
-            <Image
-              src={siteConfig.brand.logo}
-              alt={`${siteConfig.brand.fullName} logo`}
-              fill
-              sizes="160px"
-              className="origin-left -ml-3 scale-[2.2] object-contain object-left"
-            />
+          <Link href="/" className="relative block" onClick={closeMobileMenu}>
+            <Logo variant="light" />
           </Link>
           <button
             type="button"
-            className="relative z-50 inline-flex items-center justify-center rounded-sm p-3 text-brand-blue transition-colors duration-300 hover:text-brand-gold"
+            className="relative z-50 inline-flex items-center justify-center rounded-none p-3 text-white/80 transition-colors duration-300 hover:text-brand-gold"
             aria-label="Close menu"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeMobileMenu}
           >
             <svg
               className="h-6 w-6"
@@ -157,28 +203,55 @@ export function Navbar() {
           <ul className="space-y-2">
             {siteConfig.navLinks.map((link, index) => (
               <li
-                key={link.href}
+                key={getNavItemKey(link)}
                 className={cn(
                   'transition-all duration-500',
                   mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
                 )}
                 style={{ transitionDelay: mobileOpen ? `${100 + index * 60}ms` : '0ms' }}
               >
-                <Link
-                  href={link.href}
-                  className={cn(
-                    'block border-b border-brand-blue/10 py-4 font-sans text-lg font-semibold uppercase tracking-luxury transition-colors duration-300',
-                    isActive(link.href)
-                      ? 'text-brand-gold'
-                      : 'text-brand-blue hover:text-brand-gold'
-                  )}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <span className="mr-4 align-middle text-xs font-sans font-semibold uppercase tracking-luxury text-brand-gold/70">
-                    0{index + 1}
-                  </span>
-                  {link.label}
-                </Link>
+                {hasSubMenu(link) ? (
+                  <>
+                    <div
+                      className={cn(
+                        'block border-b border-white/10 py-4 font-sans text-lg font-semibold uppercase tracking-luxury',
+                        isPropertiesNavActive ? 'text-brand-gold' : 'text-white'
+                      )}
+                    >
+                      <span className="mr-4 align-middle text-xs font-sans font-semibold uppercase tracking-luxury text-brand-gold/70">
+                        0{index + 1}
+                      </span>
+                      {link.label}
+                    </div>
+                    <ul className="mt-2 flex flex-col gap-3 pl-6">
+                      {link.subMenu.map((subLink) => (
+                        <li key={getSubLinkKey(subLink)}>
+                          <Link
+                            href={subLink.href}
+                            className="font-sans text-base uppercase tracking-wider text-white/60 transition-colors duration-300 hover:text-brand-gold"
+                            onClick={closeMobileMenu}
+                          >
+                            {subLink.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      'block border-b border-white/10 py-4 font-sans text-lg font-semibold uppercase tracking-luxury transition-colors duration-300',
+                      isActive(link.href) ? 'text-brand-gold' : 'text-white hover:text-brand-gold'
+                    )}
+                    onClick={closeMobileMenu}
+                  >
+                    <span className="mr-4 align-middle text-xs font-sans font-semibold uppercase tracking-luxury text-brand-gold/70">
+                      0{index + 1}
+                    </span>
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -191,14 +264,10 @@ export function Navbar() {
           )}
           style={{ transitionDelay: mobileOpen ? '340ms' : '0ms' }}
         >
-          <Link
-            href="/contact#contact-form"
-            className="btn-primary w-full"
-            onClick={() => setMobileOpen(false)}
-          >
+          <Link href="/contact#contact-form" className="btn-gold w-full" onClick={closeMobileMenu}>
             Get in Touch
           </Link>
-          <p className="mt-4 text-center text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+          <p className="mt-4 text-center text-xs font-semibold uppercase tracking-luxury tabular-nums text-white/50">
             {siteConfig.contact.phoneLabel} · {siteConfig.contact.phone}
           </p>
         </div>

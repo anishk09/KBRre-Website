@@ -2,6 +2,7 @@ import { InquiryForm } from '@/components/contact/inquiry-form';
 import { InteriorPageShell } from '@/components/layout/interior-page-shell';
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
 import { siteConfig } from '@/data/site-config';
+import { toTelHref } from '@/lib/format-phone';
 
 type ContactPageProps = {
   searchParams?: {
@@ -14,7 +15,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
   const propertyId = searchParams?.property;
   const propertyTitle = searchParams?.propertyTitle;
 
-  const phoneHref = `tel:${siteConfig.contact.phone.replace(/\D/g, '')}`;
+  const phoneHref = toTelHref(siteConfig.contact.phone);
 
   return (
     <InteriorPageShell>
@@ -23,28 +24,69 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
       <p className="heading-overline mt-6">Contact</p>
       <h1 className="heading-display mt-3">Get in Touch</h1>
       <p className="mt-6 max-w-2xl text-brand-dark/80">
-        Connect with our advisory team for confidential guidance on acquisitions,
-        dispositions, and portfolio strategy.
+        For acquisitions, dispositions, or portfolio strategy, contact our team directly below.
       </p>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-2">
-          <div>
+          <div className="card-premium p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-luxury text-brand-gold">
               Direct Contact
             </p>
-            <div className="mt-4 space-y-4 text-brand-dark/80">
+
+            <div className="mt-6 flex gap-4">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M2.25 6.75c0 8.284 6.716 15 15 15h.75a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 0 0-1.173.417l-.97 1.293a11.25 11.25 0 0 1-5.395-5.395l1.293-.97a1.125 1.125 0 0 0 .417-1.173L7.766 5.852a1.125 1.125 0 0 0-1.091-.852H5.25A2.25 2.25 0 0 0 3 7.25v-.5Z"
+                />
+              </svg>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-luxury text-brand-gold">
+                <p className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
                   {siteConfig.contact.phoneLabel}
                 </p>
                 <p className="mt-1 tabular-nums">
-                  <a href={`tel:${siteConfig.contact.phone.replace(/\D/g, '')}`}>
+                  <a href={toTelHref(siteConfig.contact.phone)}>
                     {siteConfig.contact.phone}
                   </a>
                 </p>
               </div>
-              <p>{siteConfig.contact.address}</p>
+            </div>
+
+            <div className="mt-5 flex gap-4">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                />
+              </svg>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
+                  Office
+                </p>
+                <p className="mt-1 text-brand-dark/80">{siteConfig.contact.address}</p>
+              </div>
             </div>
           </div>
         </div>

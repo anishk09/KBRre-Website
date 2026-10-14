@@ -23,9 +23,6 @@ export default async function PropertyDetailPage({
   const inquiryUrl = buildPropertyInquiryUrl(property);
 
   const metrics = [
-    property.price > 0
-      ? { label: 'Asking Price', value: `$${property.price.toLocaleString()}` }
-      : null,
     property.sqFt > 0
       ? { label: 'Building Size', value: `${property.sqFt.toLocaleString()} sq ft` }
       : null,
@@ -38,7 +35,7 @@ export default async function PropertyDetailPage({
     <div className="relative w-full max-w-full overflow-x-hidden">
     <article className="mx-auto max-w-4xl px-4 py-16 pb-32 sm:px-6 md:py-24 lg:px-8">
       {property.imageUrl && (
-        <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-sm border border-brand-dark/[0.06]">
+        <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-none border border-brand-dark/[0.06]">
           <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
           <Image
             src={property.imageUrl}
@@ -50,7 +47,7 @@ export default async function PropertyDetailPage({
             unoptimized
           />
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"
+            className="image-scrim"
             aria-hidden="true"
           />
         </div>
@@ -65,7 +62,7 @@ export default async function PropertyDetailPage({
           {metrics.map(({ label, value }) => (
             <div
               key={label}
-              className="rounded-sm border border-brand-blue/10 bg-white/70 px-3 py-2.5 md:rounded-none md:border-0 md:bg-transparent md:p-0"
+              className="rounded-none border border-brand-blue/10 bg-white/70 px-3 py-2.5 md:rounded-none md:border-0 md:bg-transparent md:p-0"
             >
               <p className="text-[10px] font-semibold uppercase tracking-luxury text-brand-gold md:hidden">
                 {label}
@@ -79,7 +76,7 @@ export default async function PropertyDetailPage({
         </div>
       )}
 
-      <div className="section-navy mt-12 rounded-sm p-8 md:mt-16 md:p-12">
+      <div className="section-navy mt-12 rounded-none p-8 md:mt-16 md:p-12">
         <div className="divider-gold" />
         <p className="mt-5 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
           Advisory Inquiry
@@ -88,8 +85,8 @@ export default async function PropertyDetailPage({
           Interested in this asset?
         </h2>
         <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-          Our team provides confidential guidance on due diligence, market positioning,
-          and next steps. Submit an inquiry to connect with an advisor.
+          For pricing, due diligence materials, or to schedule a private tour, submit an
+          inquiry and we'll follow up directly.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href={inquiryUrl} className="btn-gold">

@@ -1,6 +1,7 @@
 export type SiteLink = {
   label: string;
   href: string;
+  subMenu?: SiteLink[];
 };
 
 export type FooterSection = {
@@ -13,11 +14,17 @@ export const siteConfig = {
     name: 'KBR',
     fullName: 'KBR Real Estate Group',
     tagline: 'A Private Real Estate Investment & Holdings Firm',
-    logo: '/KBR1.png',
   },
   navLinks: [
     { label: 'Home', href: '/' },
-    { label: 'Properties', href: '/properties' },
+    {
+      label: 'Properties',
+      href: '/properties',
+      subMenu: [
+        { label: 'Active Portfolio', href: '/properties' },
+        { label: 'Future Developments', href: '/pipeline' },
+      ],
+    },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ] satisfies SiteLink[],
@@ -31,7 +38,10 @@ export const siteConfig = {
     },
     {
       title: 'Holdings',
-      links: [{ label: 'Portfolio Overview', href: '/properties' }],
+      links: [
+        { label: 'Portfolio Overview', href: '/properties' },
+        { label: 'Development Pipeline', href: '/pipeline' },
+      ],
     },
   ] satisfies FooterSection[],
   legalLinks: [
