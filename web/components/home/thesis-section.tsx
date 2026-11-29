@@ -1,5 +1,5 @@
 const THESIS_STATEMENT =
-  'KBR Reality Group acquires, operates, and develops commercial and residential real ' +
+  'KBR Real Estate Group acquires, operates, and develops commercial and residential real ' +
   'estate across Northwest Arkansas, Oklahoma, and New Jersey. Every property is managed ' +
   'directly rather than handed off to a third party, and the portfolio spans retail ' +
   'centers, self-storage, residential holdings, and ground-up development.';

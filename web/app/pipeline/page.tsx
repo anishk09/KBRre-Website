@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+
 import { InteriorPageShell } from '@/components/layout/interior-page-shell';
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
 import { MobileAppRail } from '@/components/mobile/mobile-app-rail';
@@ -8,10 +10,17 @@ import {
 import { fetchPipeline } from '@/lib/fetch-listings';
 import type { Property } from '@/types/property';
 
+export const metadata: Metadata = {
+  title: 'Development Pipeline',
+  description:
+    'Proposed developments from KBR Real Estate Group, including the Shawnee Mall pad sites and residential subdivisions in Texas and Arkansas.',
+  alternates: { canonical: '/pipeline' },
+};
+
 export const dynamic = 'force-dynamic';
 
 const PIPELINE_INTRO =
-  'Pad sites and retail developments currently in entitlement, design, or pre-leasing within our target corridors.';
+  'Proposed projects in planning, entitlement, or pre-development. Renderings, site plans, and tenant concepts are preliminary and subject to change.';
 
 type PipelinePageContentProps = {
   projects: Property[];
@@ -35,7 +44,7 @@ function PipelinePageContent({ projects }: PipelinePageContentProps) {
         <p className="mt-4 max-w-2xl text-brand-dark/70">{PIPELINE_INTRO}</p>
         {projects.length > 0 && (
           <p className="mt-4 text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-gold">
-            {projects.length} {projects.length === 1 ? 'Project' : 'Projects'} in Active Development
+            {projects.length} Proposed {projects.length === 1 ? 'Project' : 'Projects'}
           </p>
         )}
 

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -394,7 +394,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
       <div className="flex flex-col justify-between lg:col-span-5">
         <div>
           <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-            FUTURE LOTS (FOR BUILDING ENVELOPE)
+            {project.type || 'Proposed Development'}
           </span>
           <h3 className="mb-4 mt-2 font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
             {project.title}

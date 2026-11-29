@@ -1,13 +1,23 @@
+import type { Metadata } from 'next';
+
 import { InquiryForm } from '@/components/contact/inquiry-form';
 import { InteriorPageShell } from '@/components/layout/interior-page-shell';
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
 import { siteConfig } from '@/data/site-config';
 import { toTelHref } from '@/lib/format-phone';
 
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Contact KBR Real Estate Group in Metuchen, NJ about properties, leasing, acquisitions, and development partnerships.',
+  alternates: { canonical: '/contact' },
+};
+
 type ContactPageProps = {
   searchParams?: {
     property?: string;
     propertyTitle?: string;
+    status?: string;
   };
 };
 
@@ -24,7 +34,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
       <p className="heading-overline mt-6">Contact</p>
       <h1 className="heading-display mt-3">Get in Touch</h1>
       <p className="mt-6 max-w-2xl text-brand-dark/80">
-        For acquisitions, dispositions, or portfolio strategy, contact our team directly below.
+        We welcome inquiries from property owners, brokers, prospective tenants, and development partners. Send us a note below or call our office directly.
       </p>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-5">
@@ -96,16 +106,20 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
             Inquiry Form
           </p>
           <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-brand-blue-dark">
-            {propertyTitle ? 'Request Property Details' : 'Send an Inquiry'}
+            {propertyTitle ? 'Ask About This Property' : 'Send an Inquiry'}
           </h2>
           {propertyTitle && (
             <p className="mt-3 text-sm text-brand-dark/70">
-              Complete the form below and an advisor will follow up regarding{' '}
+              Complete the form below and our team will follow up regarding{' '}
               <span className="font-medium text-brand-blue">{propertyTitle}</span>.
             </p>
           )}
           <div className="mt-8">
-            <InquiryForm propertyId={propertyId} propertyTitle={propertyTitle} />
+            <InquiryForm
+              propertyId={propertyId}
+              propertyTitle={propertyTitle}
+              initialStatus={searchParams?.status}
+            />
           </div>
         </div>
       </div>

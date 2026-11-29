@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       dateLabel="Effective Date: June 30, 2026"
     >
       <p>
-        KBR Reality Group (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to
+        KBR Real Estate Group (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to
         protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and
         safeguard your information when you visit our website, use our services, or interact with
         our team.

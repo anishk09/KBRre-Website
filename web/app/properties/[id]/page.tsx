@@ -1,10 +1,37 @@
-import Image from 'next/image';
+import type { Metadata } from 'next';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
 import { fetchListingById } from '@/lib/fetch-listings';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const property = await fetchListingById(id);
+  if (!property) return { title: 'Property Not Found' };
+
+  const place = [property.city, property.state].filter(Boolean).join(', ');
+  const description =
+    property.description ||
+    `${property.type ? `${property.type} ` : ''}${place ? `in ${place} ` : ''}owned and managed by KBR Real Estate Group.`.trim();
+
+  return {
+    title: place ? `${property.title}, ${place}` : property.title,
+    description,
+    alternates: { canonical: `/properties/${property.id}` },
+    openGraph: {
+      title: property.title,
+      description,
+      ...(property.imageUrl ? { images: [{ url: property.imageUrl }] } : {}),
+    },
+  };
+}
 
 export default async function PropertyDetailPage({
   params,
@@ -56,6 +83,9 @@ export default async function PropertyDetailPage({
       <p className="heading-overline">{property.type}</p>
       <h1 className="heading-display mt-3">{property.title}</h1>
       {address && <p className="mt-4 text-brand-dark/70">{address}</p>}
+      {property.description && (
+        <p className="mt-6 max-w-2xl leading-relaxed text-brand-dark/80">{property.description}</p>
+      )}
 
       {metrics.length > 0 && (
         <div className="mt-6 grid grid-cols-2 gap-2 text-sm md:flex md:flex-wrap md:gap-6">
@@ -79,18 +109,18 @@ export default async function PropertyDetailPage({
       <div className="section-navy mt-12 rounded-none p-8 md:mt-16 md:p-12">
         <div className="divider-gold" />
         <p className="mt-5 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
-          Advisory Inquiry
+          Property Inquiry
         </p>
         <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-white md:text-3xl">
-          Interested in this asset?
+          Questions about this property?
         </h2>
         <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-          For pricing, due diligence materials, or to schedule a private tour, submit an
-          inquiry and we'll follow up directly.
+          For leasing availability, partnership opportunities, or general questions, send us
+          a note and our team will follow up directly.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href={inquiryUrl} className="btn-gold">
-            Inquire About Asset
+            Ask About This Property
           </Link>
           <Link href="/contact#contact-form" className="btn-ghost-light">
             General Inquiry
@@ -100,7 +130,7 @@ export default async function PropertyDetailPage({
 
     </article>
 
-    <MobileCtaBar href={inquiryUrl} label="Inquire About Asset" />
+    <MobileCtaBar href={inquiryUrl} label="Ask About This Property" />
     </div>
   );
 }

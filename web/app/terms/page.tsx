@@ -14,7 +14,7 @@ export default function TermsPage() {
       dateLabel="Last Updated: June 30, 2026"
     >
       <p>
-        Welcome to the website of KBR Reality Group (&ldquo;KBR,&rdquo; &ldquo;we,&rdquo;
+        Welcome to the website of KBR Real Estate Group (&ldquo;KBR,&rdquo; &ldquo;we,&rdquo;
         &ldquo;us,&rdquo; or &ldquo;our&rdquo;). By accessing or using our website, you agree to
         comply with and be bound by the following Terms of Use. If you do not agree to these terms,
         please do not use this site.
@@ -32,7 +32,7 @@ export default function TermsPage() {
       <h2>2. Intellectual Property</h2>
       <p>
         All content, logos, graphics, text, and design elements on this website are the property of
-        KBR Reality Group and are protected by applicable copyright, trademark, and intellectual
+        KBR Real Estate Group and are protected by applicable copyright, trademark, and intellectual
         property laws. Unauthorized use, reproduction, or distribution of any materials on this
         site without explicit written permission is strictly prohibited.
       </p>
@@ -52,7 +52,7 @@ export default function TermsPage() {
 
       <h2>4. Limitation of Liability</h2>
       <p>
-        KBR Reality Group and its affiliates, directors, or employees will not be held liable for
+        KBR Real Estate Group and its affiliates, directors, or employees will not be held liable for
         any direct, indirect, incidental, or consequential damages arising out of your use of, or
         inability to use, this website or the information contained herein.
       </p>

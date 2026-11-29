@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect } from 'react';
 
@@ -121,7 +121,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
 
               <div className="mt-auto flex flex-col gap-3 pt-8">
                 <Link href={buildPropertyInquiryUrl(property)} className="btn-primary w-full text-center">
-                  Inquire About This Asset
+                  Ask About This Property
                 </Link>
                 <Link
                   href={`/properties/${property.id}`}

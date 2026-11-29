@@ -27,7 +27,7 @@ export function buildPortfolioStats(portfolios: PropertyPortfolios) {
   return [
     { value: `${FOUNDED_YEAR}`, label: 'Founded' },
     { value: `${holdings}`, label: 'Active Holdings' },
-    { value: `${states.size}`, label: 'States' },
+    { value: `${states.size}`, label: 'Markets' },
     { value: `${pipeline.length}`, label: 'Pipeline Projects' },
   ].filter((stat) => stat.label === 'Founded' || stat.value !== '0');
 }
@@ -63,12 +63,12 @@ export function buildPortfolioMetrics(portfolios: PropertyPortfolios): Portfolio
   ];
 
   if (corridors.length > 0) {
-    metrics.push({ value: corridors.join(' · '), label: 'Core Growth Corridors' });
+    metrics.push({ value: corridors.join(' · '), label: 'Markets' });
   }
   if (assetClasses.length > 0) {
     metrics.push({ value: assetClasses.join(' · '), label: 'Asset Diversification' });
   }
-  metrics.push({ value: 'Long-Term Hold', label: 'Capital Horizon' });
+  metrics.push({ value: 'Long-Term Hold', label: 'Investment Horizon' });
 
   return metrics;
 }

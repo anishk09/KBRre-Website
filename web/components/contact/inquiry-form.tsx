@@ -1,21 +1,52 @@
 'use client';
 
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 
 import { siteConfig } from '@/data/site-config';
 import { toTelHref } from '@/lib/format-phone';
 
+const INQUIRY_TYPES = [
+  'General inquiry',
+  'Selling a property',
+  'Leasing space',
+  'Development partnership',
+  'Broker submission',
+];
+
+const FIELD_CLASS =
+  'mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40';
+
 type InquiryFormProps = {
   propertyId?: string;
   propertyTitle?: string;
+  /** Result of a no-JavaScript form post, passed back via ?status= */
+  initialStatus?: string;
 };
 
-export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
-  const [submitted, setSubmitted] = useState(false);
+export function InquiryForm({ propertyId, propertyTitle, initialStatus }: InquiryFormProps) {
+  const [submitted, setSubmitted] = useState(initialStatus === 'sent');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(initialStatus === 'error');
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError(false);
+    try {
+      const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error(`Inquiry failed: ${response.status}`);
+      setSubmitted(true);
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   if (submitted) {
@@ -35,7 +66,15 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form action="/api/inquiry" method="post" onSubmit={handleSubmit} className="space-y-5">
+      {/* Honeypot for spam bots; hidden from people and screen readers. */}
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
@@ -46,7 +85,7 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
             name="name"
             required
             autoComplete="name"
-            className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+            className={FIELD_CLASS}
           />
         </label>
 
@@ -59,10 +98,18 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
             name="email"
             required
             autoComplete="email"
-            className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+            className={FIELD_CLASS}
           />
         </label>
       </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+      <label className="block">
+        <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
+          Company <span className="normal-case tracking-normal text-brand-dark/50">(optional)</span>
+        </span>
+        <input type="text" name="company" autoComplete="organization" className={FIELD_CLASS} />
+      </label>
 
       <label className="block">
         <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
@@ -72,8 +119,23 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
           type="tel"
           name="phone"
           autoComplete="tel"
-          className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+          className={FIELD_CLASS}
         />
+      </label>
+
+      </div>
+
+      <label className="block">
+        <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
+          Nature of Inquiry
+        </span>
+        <select name="inquiryType" defaultValue="General inquiry" className={FIELD_CLASS}>
+          {INQUIRY_TYPES.map((type) => (
+            <option key={type} value={type}>
+              {type}
+            </option>
+          ))}
+        </select>
       </label>
 
       {propertyTitle && (
@@ -105,12 +167,30 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
               ? `I would like to learn more about ${propertyTitle}.`
               : undefined
           }
-          className="mt-2 w-full resize-y rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+          className={`${FIELD_CLASS} resize-y`}
         />
       </label>
 
-      <button type="submit" className="btn-primary">
-        Submit Inquiry
+      {error && (
+        <p role="alert" className="border border-red-700/30 bg-red-50 px-4 py-3 text-sm text-red-900">
+          Sorry, your message could not be sent. Please call us at{' '}
+          <a className="underline" href={toTelHref(siteConfig.contact.phone)}>
+            {siteConfig.contact.phone}
+          </a>
+          .
+        </p>
+      )}
+
+      <p className="text-xs text-brand-dark/60">
+        We use your details only to respond to this inquiry. See our{' '}
+        <Link href="/privacy" className="underline hover:text-brand-gold">
+          Privacy Policy
+        </Link>
+        .
+      </p>
+
+      <button type="submit" className="btn-primary" disabled={sending}>
+        {sending ? 'Sending…' : 'Submit Inquiry'}
       </button>
     </form>
   );

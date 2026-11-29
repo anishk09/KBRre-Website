@@ -1,10 +1,10 @@
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
 import type { Property } from '@/types/property';
 
-const PLACEHOLDER_IMAGE = '/KBR1.png';
+const PLACEHOLDER_IMAGE = '/images/brand-placeholder.svg';
 
 export type ImmersiveMetric = {
   label: string;

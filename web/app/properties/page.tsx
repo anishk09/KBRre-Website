@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+
 import { InteriorPageShell } from '@/components/layout/interior-page-shell';
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
 import { MobileAppRail } from '@/components/mobile/mobile-app-rail';
@@ -8,6 +10,13 @@ import {
 import { PROPERTIES_PAGE_INTRO } from '@/data/hero-copy';
 import { fetchPortfolios } from '@/lib/fetch-listings';
 import type { PropertyPortfolios } from '@/types/property';
+
+export const metadata: Metadata = {
+  title: 'Properties',
+  description:
+    'The KBR Real Estate Group portfolio: retail centers, office, hospitality, land, self-storage, and residential holdings in Northwest Arkansas, Oklahoma, New Jersey, and beyond.',
+  alternates: { canonical: '/properties' },
+};
 
 export const dynamic = 'force-dynamic';
 

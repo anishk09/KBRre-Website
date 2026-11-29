@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -10,7 +10,7 @@ import type { Property } from '@/types/property';
 
 import { HeroIndexBar } from './hero-index-bar';
 
-const PLACEHOLDER_IMAGE = '/KBR1.png';
+const PLACEHOLDER_IMAGE = '/images/brand-placeholder.svg';
 const ROTATION_MS = 5000;
 const DESKTOP_HERO_MIN_HEIGHT = 'min-h-[calc(100dvh-6rem)]';
 
@@ -71,9 +71,9 @@ export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
         <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
           {siteConfig.brand.tagline}
         </p>
-        <h1 className="mt-4 max-w-full break-words font-serif text-2xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+        <p role="heading" aria-level={1} className="mt-4 max-w-full break-words font-serif text-2xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
           {HERO_HEADLINE}
-        </h1>
+        </p>
         <p className="mt-5 max-w-full text-sm leading-relaxed text-white/80 line-clamp-4 sm:line-clamp-none">
           {HERO_SUBHEADLINE}
         </p>

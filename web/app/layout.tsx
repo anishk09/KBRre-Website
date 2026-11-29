@@ -15,12 +15,44 @@ const sans = Plus_Jakarta_Sans({
   variable: '--font-sans',
 });
 
+const SITE_URL = 'https://kbrre.com';
+const SITE_DESCRIPTION =
+  'KBR Real Estate Group is a privately held real estate investment firm that acquires, develops, and directly manages commercial and residential property in Northwest Arkansas, Oklahoma, and New Jersey.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: siteConfig.brand.fullName,
+    default: `${siteConfig.brand.fullName} | ${siteConfig.brand.tagline}`,
     template: `%s | ${siteConfig.brand.fullName}`,
   },
-  description: siteConfig.brand.tagline,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: SITE_URL,
+    siteName: siteConfig.brand.fullName,
+    title: siteConfig.brand.fullName,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: 'summary_large_image' },
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: siteConfig.brand.fullName,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  foundingDate: '2018',
+  telephone: '+1-732-924-1308',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '6 Bridge St, Building C',
+    addressLocality: 'Metuchen',
+    addressRegion: 'NJ',
+    postalCode: '08840',
+    addressCountry: 'US',
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -34,6 +66,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Analytics />
       </body>
     </html>
