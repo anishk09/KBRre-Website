@@ -61,7 +61,7 @@ export function MobileImmersivePanel({
 
   return (
     <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden">
-      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={imageUrl?.trim() || PLACEHOLDER_IMAGE}
         alt={imageAlt}
@@ -101,7 +101,7 @@ export function MobileImmersivePanel({
                 key={label}
                 className="min-w-0 max-w-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm"
               >
-                <dt className="text-[9px] font-semibold uppercase tracking-widest text-brand-gold">
+                <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
                   {label}
                 </dt>
                 <dd className="mt-0.5 max-w-full truncate font-sans text-sm font-semibold tabular-nums text-white">
@@ -115,7 +115,7 @@ export function MobileImmersivePanel({
         <div className="mt-6 flex flex-col gap-2">
           {href && (
             <Link href={href} className="btn-ghost-light w-full">
-              View Asset
+              View Property
             </Link>
           )}
           {inquiryHref && (

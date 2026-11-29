@@ -10,7 +10,7 @@ import type { Property } from '@/types/property';
 
 import { HeroIndexBar } from './hero-index-bar';
 
-const PLACEHOLDER_IMAGE = '/images/brand-placeholder.svg';
+const PLACEHOLDER_IMAGE = '/images/hero-fallback.svg';
 const ROTATION_MS = 5000;
 const DESKTOP_HERO_MIN_HEIGHT = 'min-h-[calc(100dvh-6rem)]';
 
@@ -50,7 +50,7 @@ export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
 
   return (
     <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
-      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={flagshipImage}
         alt={flagshipSlide?.title || 'Flagship commercial property'}
@@ -59,6 +59,7 @@ export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
         sizes="100vw"
         className="absolute inset-0 z-0 h-full w-full object-cover object-center"
         unoptimized
+        fallbackSrc={PLACEHOLDER_IMAGE}
       />
 
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-brand-blue-dark/95 via-brand-blue-dark/65 to-black/85" />
@@ -120,8 +121,28 @@ type DesktopHeroCarouselProps = {
   slideDeck: Property[];
 };
 
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  return reduced;
+}
+
 function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  // Auto-rotation stops when the visitor pauses it, while they hover or focus the
+  // hero, and entirely for visitors who prefer reduced motion (WCAG 2.2.2).
+  const [userPaused, setUserPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isPlaying = !userPaused && !interacting && !prefersReducedMotion;
 
   // Reset to the first slide whenever the deck itself changes (new data load).
   useEffect(() => {
@@ -133,7 +154,7 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
   // the same rotation clock, so a deliberate selection never gets immediately
   // overridden by the next auto-tick.
   useEffect(() => {
-    if (slideDeck.length <= 1) {
+    if (slideDeck.length <= 1 || !isPlaying) {
       return;
     }
 
@@ -142,15 +163,25 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
     }, ROTATION_MS);
 
     return () => clearTimeout(timer);
-  }, [currentSlideIndex, slideDeck.length]);
+  }, [currentSlideIndex, slideDeck.length, isPlaying]);
 
   const activeIndex = currentSlideIndex % slideDeck.length;
 
   return (
     <section
+      aria-roledescription="carousel"
+      aria-label="Featured properties"
+      onMouseEnter={() => setInteracting(true)}
+      onMouseLeave={() => setInteracting(false)}
+      onFocus={() => setInteracting(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setInteracting(false);
+        }
+      }}
       className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
     >
-      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
       {slideDeck.map((slide, index) => {
         const isActive = index === activeIndex;
         const backgroundSrc =
@@ -174,6 +205,7 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
                 isActive ? 'scale-105' : 'scale-100'
               }`}
               unoptimized
+              fallbackSrc={PLACEHOLDER_IMAGE}
             />
           </div>
         );
@@ -197,6 +229,10 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
         activeIndex={activeIndex}
         rotationMs={ROTATION_MS}
         onSelect={setCurrentSlideIndex}
+        isPlaying={isPlaying}
+        canPlay={!prefersReducedMotion}
+        userPaused={userPaused}
+        onTogglePlay={() => setUserPaused((paused) => !paused)}
       />
     </section>
   );
@@ -207,7 +243,7 @@ function DesktopDefaultHero() {
     <section
       className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
     >
-      <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={PLACEHOLDER_IMAGE}
         alt="Commercial property entrance"
@@ -216,6 +252,7 @@ function DesktopDefaultHero() {
         sizes="100vw"
         className="absolute inset-0 z-0 h-full w-full object-cover"
         unoptimized
+        fallbackSrc={PLACEHOLDER_IMAGE}
       />
       <div className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(10,10,12,0.9)_0%,rgba(10,10,12,0.55)_28%,rgba(10,10,12,0.3)_60%)]" />
       <div

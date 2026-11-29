@@ -63,7 +63,7 @@ export default async function PropertyDetailPage({
     <article className="mx-auto max-w-4xl px-4 py-16 pb-32 sm:px-6 md:py-24 lg:px-8">
       {property.imageUrl && (
         <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-none border border-brand-dark/[0.06]">
-          <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+          <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
           <Image
             src={property.imageUrl}
             alt={property.title}
@@ -94,7 +94,7 @@ export default async function PropertyDetailPage({
               key={label}
               className="rounded-none border border-brand-blue/10 bg-white/70 px-3 py-2.5 md:rounded-none md:border-0 md:bg-transparent md:p-0"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-luxury text-brand-gold md:hidden">
+              <p className="text-[11px] font-semibold uppercase tracking-luxury text-brand-gold md:hidden">
                 {label}
               </p>
               <p className="mt-0.5 font-medium tabular-nums text-brand-dark md:mt-0 md:font-normal">
@@ -111,7 +111,7 @@ export default async function PropertyDetailPage({
         <p className="mt-5 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
           Property Inquiry
         </p>
-        <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-white md:text-3xl">
+        <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-white md:text-3xl">
           Questions about this property?
         </h2>
         <p className="mt-3 max-w-xl leading-relaxed text-white/75">

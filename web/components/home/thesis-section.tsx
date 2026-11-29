@@ -10,7 +10,7 @@ export function ThesisSection() {
       <div className="mx-auto max-w-7xl border-t border-brand-dark/10 px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 border-l border-brand-dark/10 pl-8 pt-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
               01 / Stewardship &amp; Thesis
             </p>
           </div>

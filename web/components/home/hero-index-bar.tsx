@@ -8,6 +8,11 @@ type HeroIndexBarProps = {
   activeIndex: number;
   rotationMs: number;
   onSelect: (index: number) => void;
+  isPlaying: boolean;
+  /** False when the visitor prefers reduced motion: no autoplay, no toggle. */
+  canPlay: boolean;
+  userPaused: boolean;
+  onTogglePlay: () => void;
 };
 
 function formatGlaStatus(slide: Property): string {
@@ -38,7 +43,16 @@ function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
   );
 }
 
-export function HeroIndexBar({ slideDeck, activeIndex, rotationMs, onSelect }: HeroIndexBarProps) {
+export function HeroIndexBar({
+  slideDeck,
+  activeIndex,
+  rotationMs,
+  onSelect,
+  isPlaying,
+  canPlay,
+  userPaused,
+  onTogglePlay,
+}: HeroIndexBarProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const columnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -87,20 +101,44 @@ export function HeroIndexBar({ slideDeck, activeIndex, rotationMs, onSelect }: H
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
             {String(activeIndex + 1).padStart(2, '0')} / {activeSlide.type || 'Asset'}
           </p>
-          <h4 className="mt-1.5 truncate font-sans text-lg font-semibold tracking-tight text-white sm:text-xl">
+          <p
+            aria-live="polite"
+            className="mt-1.5 truncate font-sans text-lg font-semibold tracking-tight text-white sm:text-xl"
+          >
             {activeSlide.title || 'KBR Holding'}
-          </h4>
+          </p>
           <p className="mt-1 text-xs uppercase tracking-wider text-white/60">
             {[activeSlide.city, activeSlide.state].filter(Boolean).join(', ')}
             {glaStatus ? ` · ${glaStatus}` : ''}
           </p>
         </div>
+        <div className="flex shrink-0 items-center gap-6">
+        {canPlay && slideDeck.length > 1 && (
+          <button
+            type="button"
+            onClick={onTogglePlay}
+            aria-pressed={userPaused}
+            aria-label={userPaused ? 'Resume slideshow' : 'Pause slideshow'}
+            className="flex h-11 w-11 items-center justify-center border border-white/25 text-white/80 transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold"
+          >
+            {userPaused ? (
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+              </svg>
+            )}
+          </button>
+        )}
         <Link
           href={`/properties/${activeSlide.id}`}
           className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:text-brand-gold"
         >
-          View Asset →
+          View Property →
         </Link>
+        </div>
       </div>
 
       {/* Editorial index columns — horizontally scrollable so any number of
@@ -138,10 +176,13 @@ export function HeroIndexBar({ slideDeck, activeIndex, rotationMs, onSelect }: H
               >
                 {isActive && (
                   <span
-                    key={activeIndex}
+                    key={`${activeIndex}-${isPlaying}`}
                     aria-hidden="true"
                     className="absolute left-0 top-0 h-[2px] bg-brand-gold [animation:hero-index-progress_linear_forwards]"
-                    style={{ animationDuration: `${rotationMs}ms` }}
+                    style={{
+                      animationDuration: `${rotationMs}ms`,
+                      animationPlayState: isPlaying ? 'running' : 'paused',
+                    }}
                   />
                 )}
                 <p

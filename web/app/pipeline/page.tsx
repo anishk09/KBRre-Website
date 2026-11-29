@@ -35,7 +35,7 @@ function PipelinePageContent({ projects }: PipelinePageContentProps) {
 
       <section className="mx-auto hidden max-w-7xl px-4 py-24 sm:px-6 lg:px-8 md:block">
         <div className="divider-gold" />
-        <p className="mt-6 font-sans text-xs font-semibold uppercase tracking-widest text-brand-gold">
+        <p className="mt-6 font-sans text-xs font-semibold uppercase tracking-widest text-brand-gold-ink">
           Future Developments
         </p>
         <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-brand-dark md:text-5xl">
@@ -43,7 +43,7 @@ function PipelinePageContent({ projects }: PipelinePageContentProps) {
         </h1>
         <p className="mt-4 max-w-2xl text-brand-dark/70">{PIPELINE_INTRO}</p>
         {projects.length > 0 && (
-          <p className="mt-4 text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-gold">
+          <p className="mt-4 text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-gold-ink">
             {projects.length} Proposed {projects.length === 1 ? 'Project' : 'Projects'}
           </p>
         )}

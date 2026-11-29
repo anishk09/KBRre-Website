@@ -57,7 +57,7 @@ export function PropertyCard({
       >
         {imageUrl ? (
           <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
             <Image
               src={imageUrl}
               alt={title}
@@ -71,7 +71,7 @@ export function PropertyCard({
               aria-hidden="true"
             />
             {status && (
-              <span className="absolute left-4 top-4 rounded-none bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-luxury text-brand-blue-dark backdrop-blur-sm">
+              <span className="absolute left-4 top-4 rounded-none bg-white/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-luxury text-brand-blue-dark backdrop-blur-sm">
                 {status}
               </span>
             )}
@@ -83,7 +83,7 @@ export function PropertyCard({
 
       <div className="flex flex-1 flex-col p-6">
         {property.type && (
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold sm:text-xs sm:tracking-luxury">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold-ink sm:text-xs sm:tracking-luxury">
             {typeof index === 'number' ? `${String(index + 1).padStart(2, '0')} / ` : ''}
             {property.type}
           </p>

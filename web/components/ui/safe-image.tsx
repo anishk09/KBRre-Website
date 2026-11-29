@@ -11,7 +11,17 @@ export const IMAGE_FALLBACK_SRC = '/images/brand-placeholder.svg';
  * third-party host blocking hotlinked photos), it swaps to the brand placeholder
  * instead of leaving an empty box.
  */
-export default function SafeImage({ src, onError, ...props }: ImageProps) {
+type SafeImageProps = ImageProps & {
+  /** Image to use if `src` fails; defaults to the brand placeholder. */
+  fallbackSrc?: string;
+};
+
+export default function SafeImage({
+  src,
+  onError,
+  fallbackSrc = IMAGE_FALLBACK_SRC,
+  ...props
+}: SafeImageProps) {
   const [currentSrc, setCurrentSrc] = useState(src);
 
   useEffect(() => {
@@ -23,8 +33,8 @@ export default function SafeImage({ src, onError, ...props }: ImageProps) {
       {...props}
       src={currentSrc}
       onError={(event) => {
-        if (currentSrc !== IMAGE_FALLBACK_SRC) {
-          setCurrentSrc(IMAGE_FALLBACK_SRC);
+        if (currentSrc !== fallbackSrc) {
+          setCurrentSrc(fallbackSrc);
         }
         onError?.(event);
       }}

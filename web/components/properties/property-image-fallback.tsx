@@ -60,7 +60,7 @@ export function PropertyImageFallback({ type, className = '' }: PropertyImageFal
       <div className="relative text-brand-gold/70">
         <Icon />
       </div>
-      <p aria-hidden="true" className="relative mt-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/50">
+      <p aria-hidden="true" className="relative mt-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/50">
         {type?.trim() || 'KBR Real Estate Group'}
       </p>
     </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 
 import { Footer } from '@/components/layout/footer';
@@ -13,6 +13,14 @@ const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+const serif = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-serif',
+  display: 'swap',
 });
 
 const SITE_URL = 'https://kbrre.com';
@@ -59,10 +67,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="min-h-screen w-full max-w-full overflow-x-hidden">
       <body
-        className={`${sans.variable} flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-brand-alabaster`}
+        className={`${sans.variable} ${serif.variable} flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-brand-alabaster`}
       >
+        <a
+          href="#main-content"
+          className="sr-only z-[100] bg-brand-gold px-4 py-3 text-sm font-semibold text-brand-dark focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-4 focus:py-3"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex w-full max-w-full flex-1 flex-grow flex-col overflow-x-hidden bg-transparent">
+        <main id="main-content" tabIndex={-1} className="flex w-full max-w-full flex-1 flex-grow flex-col overflow-x-hidden bg-transparent">
           {children}
         </main>
         <Footer />

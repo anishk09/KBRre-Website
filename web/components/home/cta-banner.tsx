@@ -17,7 +17,7 @@ export function CtaBanner({ overline, heading, body, ctaLabel, ctaHref }: CtaBan
           <p className="mt-6 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
             {overline}
           </p>
-          <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-white sm:text-3xl">
             {heading}
           </h2>
           <p className="mt-4 text-white/75">{body}</p>

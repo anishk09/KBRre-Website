@@ -238,7 +238,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
       <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-none bg-neutral-100 md:h-36 md:w-56">
         {imageUrl ? (
           <>
-            <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
             <Image
               src={imageUrl}
               alt={title}
@@ -270,7 +270,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
           <div className="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 md:text-right">
             {metrics.map(({ label, value }) => (
               <div key={label}>
-                <p className="text-[10px] font-semibold uppercase text-brand-gold">{label}</p>
+                <p className="text-[11px] font-semibold uppercase text-brand-gold">{label}</p>
                 <p className="mt-0.5 font-sans text-sm font-medium tabular-nums text-brand-dark">
                   {value}
                 </p>
@@ -279,7 +279,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
           </div>
         )}
         <span className="mt-4 text-sm font-semibold text-brand-blue-dark transition-colors group-hover:text-brand-gold md:mt-3">
-          View Asset &rarr;
+          View Property &rarr;
         </span>
       </div>
     </Link>
@@ -408,7 +408,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
 
         <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-gold">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-gold">
               Status
             </span>
             <span className="text-sm font-medium tabular-nums text-white">
@@ -416,7 +416,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
             </span>
           </div>
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-gold">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-gold">
               Location
             </span>
             <span className="text-sm font-medium text-white">
@@ -424,7 +424,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
             </span>
           </div>
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-gold">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-gold">
               Asset Class
             </span>
             <span className="text-sm font-medium text-white">
