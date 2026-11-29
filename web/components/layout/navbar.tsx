@@ -56,7 +56,7 @@ export function Navbar() {
   // Force-close the overlay if the viewport grows past the desktop breakpoint,
   // so a stale open state can never leak over desktop content.
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
     const handleChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
         setMobileOpen(false);
@@ -77,14 +77,14 @@ export function Navbar() {
           <Logo variant="light" />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {siteConfig.navLinks.map((link) =>
             hasSubMenu(link) ? (
               <div key={getNavItemKey(link)} className="group relative py-2">
                 <button
                   type="button"
                   className={cn(
-                    'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
+                    'rounded-none px-3 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300 xl:px-4',
                     isPropertiesNavActive ? 'text-brand-gold' : 'text-white/80 hover:text-brand-gold'
                   )}
                   aria-haspopup="true"
@@ -92,7 +92,7 @@ export function Navbar() {
                 >
                   {link.label}
                 </button>
-                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   {link.subMenu.map((subLink) => (
                     <Link
                       key={getSubLinkKey(subLink)}
@@ -109,7 +109,7 @@ export function Navbar() {
                 key={getNavItemKey(link)}
                 href={link.href}
                 className={cn(
-                  'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
+                  'rounded-none px-3 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300 xl:px-4',
                   isActive(link.href) ? 'text-brand-gold' : 'text-white/80 hover:text-brand-gold'
                 )}
               >
@@ -119,7 +119,7 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link href="/contact#contact-form" className="btn-gold">
             Get in Touch
           </Link>
@@ -127,7 +127,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="relative z-50 inline-flex items-center justify-center rounded-none p-2 text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-brand-gold md:hidden"
+          className="relative z-50 inline-flex items-center justify-center rounded-none p-2 text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-brand-gold lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           aria-label="Open menu"
@@ -169,7 +169,7 @@ export function Navbar() {
         id="mobile-nav"
         aria-label="Mobile navigation"
         className={cn(
-          'fixed inset-0 z-50 flex h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-brand-dark p-6 transition-[opacity,visibility] duration-300 md:hidden',
+          'fixed inset-0 z-50 flex h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-brand-dark p-6 transition-[opacity,visibility] duration-300 lg:hidden',
           mobileOpen
             ? 'visible pointer-events-auto opacity-100'
             : 'invisible pointer-events-none opacity-0'

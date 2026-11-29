@@ -7,7 +7,7 @@ const SITE_URL = 'https://kbrre.com';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ['', '/properties', '/pipeline', '/about', '/contact', '/privacy', '/terms'].map(
+  const staticRoutes = ['', '/properties', '/pipeline', '/strategy', '/leasing', '/about', '/contact', '/privacy', '/terms'].map(
     (path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'monthly' as const }),
   );
 

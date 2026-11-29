@@ -6,12 +6,11 @@ import { FormEvent, useState } from 'react';
 import { siteConfig } from '@/data/site-config';
 import { toTelHref } from '@/lib/format-phone';
 
-const INQUIRY_TYPES = [
+export const INQUIRY_TYPES = [
   'General inquiry',
-  'Selling a property',
+  'Acquisition opportunity',
   'Leasing space',
   'Development partnership',
-  'Broker submission',
 ];
 
 const FIELD_CLASS =
@@ -22,9 +21,17 @@ type InquiryFormProps = {
   propertyTitle?: string;
   /** Result of a no-JavaScript form post, passed back via ?status= */
   initialStatus?: string;
+  /** Preselects the "Nature of Inquiry" field, e.g. from ?type=Leasing%20space */
+  initialType?: string;
 };
 
-export function InquiryForm({ propertyId, propertyTitle, initialStatus }: InquiryFormProps) {
+export function InquiryForm({
+  propertyId,
+  propertyTitle,
+  initialStatus,
+  initialType,
+}: InquiryFormProps) {
+  const defaultType = INQUIRY_TYPES.includes(initialType ?? '') ? initialType : 'General inquiry';
   const [submitted, setSubmitted] = useState(initialStatus === 'sent');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(initialStatus === 'error');
@@ -129,7 +136,7 @@ export function InquiryForm({ propertyId, propertyTitle, initialStatus }: Inquir
         <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
           Nature of Inquiry
         </span>
-        <select name="inquiryType" defaultValue="General inquiry" className={FIELD_CLASS}>
+        <select name="inquiryType" defaultValue={defaultType} className={FIELD_CLASS}>
           {INQUIRY_TYPES.map((type) => (
             <option key={type} value={type}>
               {type}

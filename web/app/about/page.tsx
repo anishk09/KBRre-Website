@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { LeadershipSection } from '@/components/about/leadership-section';
 import { ValuesGrid } from '@/components/about/values-grid';
 import { CtaBanner } from '@/components/home/cta-banner';
 import { StatsStrip } from '@/components/home/stats-strip';
@@ -50,14 +51,16 @@ export default async function AboutPage() {
         <ValuesGrid />
       </section>
 
+      <LeadershipSection />
+
       <StatsStrip stats={stats} />
 
       <CtaBanner
-        overline="Current Holdings"
-        heading="See What We Own"
-        body="The commercial and residential assets currently under our ownership and management."
-        ctaLabel="View Properties"
-        ctaHref="/properties"
+        overline="Investment Strategy"
+        heading="How we acquire, operate, and hold"
+        body="Our owner-operator approach, investment lifecycle, and acquisition criteria."
+        ctaLabel="Our Strategy"
+        ctaHref="/strategy"
       />
 
       <MobileCtaBar href="/contact#contact-form" label="Get in Touch" />

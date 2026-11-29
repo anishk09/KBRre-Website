@@ -1,6 +1,9 @@
+import { ApproachSection } from '@/components/home/approach-section';
 import { CollectionSection } from '@/components/home/collection-section';
+import { CtaBanner } from '@/components/home/cta-banner';
 import HeroSlider, { MobileHeroSection } from '@/components/home/hero-slider';
 import { MetricsStrip } from '@/components/home/metrics-strip';
+import { MobileSectorsPanel, SectorsSection } from '@/components/home/sectors-section';
 import { ThesisSection } from '@/components/home/thesis-section';
 import { MobileAppRail } from '@/components/mobile/mobile-app-rail';
 import {
@@ -10,7 +13,9 @@ import {
   MobileSectionIntroPanel,
 } from '@/components/mobile/mobile-immersive-panel';
 import { fetchFeaturedListings, fetchListings, fetchPortfolios } from '@/lib/fetch-listings';
+import { buildInquiryUrl } from '@/lib/contact-url';
 import { buildPortfolioMetrics } from '@/lib/portfolio-stats';
+import { summarizeSectors } from '@/lib/sectors';
 import type { Property, PropertyPortfolios } from '@/types/property';
 
 export const dynamic = 'force-dynamic';
@@ -42,6 +47,11 @@ export default async function HomePage() {
     }
 
     featuredListings = await fetchFeaturedListings(portfolios);
+    if (featuredListings.length === 0) {
+      // The sheet has no "featured" column yet: fall back to the highest-value
+      // commercial holdings that have photography.
+      featuredListings = portfolios.commercial.filter((property) => property.imageUrl?.trim()).slice(0, 4);
+    }
   } catch (error) {
     console.error('Homepage portfolio fetch failed:', error);
     commercialSlides = [];
@@ -54,17 +64,19 @@ export default async function HomePage() {
   featuredListings = featuredListings.slice(0, HOME_PAGE_LISTING_CAP);
 
   const metrics = buildPortfolioMetrics(portfolios);
+  const sectors = summarizeSectors(portfolios);
 
   return (
     <div className="relative flex w-full max-w-full flex-1 flex-col overflow-x-hidden">
       {/* Mobile: viewport-locking native app rail */}
       <MobileAppRail>
         <MobileHeroSection slides={commercialSlides} />
+        <MobileSectorsPanel sectors={sectors} />
         {featuredListings.length > 0 && (
           <>
             <MobileSectionIntroPanel
-              overline="Featured Listings"
-              title="Curated Portfolio"
+              overline="The Collection"
+              title="Flagship Holdings"
               count={featuredListings.length}
             />
             {featuredListings.map((property, index) => (
@@ -91,7 +103,16 @@ export default async function HomePage() {
 
         <ThesisSection />
         <MetricsStrip metrics={metrics} />
+        <SectorsSection sectors={sectors} />
         <CollectionSection properties={featuredListings} />
+        <ApproachSection />
+        <CtaBanner
+          overline="Opportunities"
+          heading="Bring us your next opportunity."
+          body="We work with owners, brokers, and development partners on acquisitions, leasing, and ground-up projects."
+          ctaLabel="Submit an Opportunity"
+          ctaHref={buildInquiryUrl({ type: 'Acquisition opportunity' })}
+        />
       </div>
     </div>
   );

@@ -91,6 +91,8 @@ function normalizePropertyRow(raw: Record<string, string | undefined>): Property
     imageUrl: normalized.imageurl ?? normalized.image_url ?? '',
     featured: normalized.featured ?? '',
     description: normalized.description ?? '',
+    acres: normalized.acres ?? normalized.acreage ?? '',
+    yearBuilt: normalized.yearbuilt ?? normalized['year built'] ?? '',
   };
 }
 
@@ -156,6 +158,8 @@ function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property 
     imageUrl: resolveImageUrl(id, row.imageUrl?.trim() ?? '', portfolio),
     featured: parseBoolean(row.featured),
     description: row.description?.trim() ?? '',
+    acres: row.acres?.trim() ?? '',
+    yearBuilt: row.yearBuilt?.trim() ?? '',
     estimatedValue: formatEstimatedValueDisplay(row, parsedPrice),
     portfolio,
   };

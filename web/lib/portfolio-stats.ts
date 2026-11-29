@@ -2,25 +2,12 @@ import type { PropertyPortfolios } from '@/types/property';
 
 const FOUNDED_YEAR = 2018;
 
-/** Short corridor label for a state actually present in the data; falls back to the raw code. */
-const CORRIDOR_LABELS: Record<string, string> = {
-  AR: 'NWA',
-  ARKANSAS: 'NWA',
-  OK: 'OK',
-  OKLAHOMA: 'OK',
-  NJ: 'NJ',
-  'NEW JERSEY': 'NJ',
-};
-
-function allProperties(portfolios: PropertyPortfolios) {
-  return [...portfolios.commercial, ...portfolios.residential, ...portfolios.pipeline];
-}
-
 export function buildPortfolioStats(portfolios: PropertyPortfolios) {
   const { commercial, residential, pipeline } = portfolios;
   const holdings = commercial.length + residential.length;
+  // Markets where KBR owns property today (pipeline-only locations are excluded).
   const states = new Set(
-    allProperties(portfolios)
+    [...commercial, ...residential]
       .map((property) => property.state?.trim().toUpperCase())
       .filter(Boolean),
   );
@@ -37,38 +24,18 @@ export type PortfolioMetric = {
   label: string;
 };
 
-/** Four-column "monumental metrics" set for the home page's obsidian metrics strip. */
+/** Four headline figures for the home page metrics strip, all derived from the live sheet. */
 export function buildPortfolioMetrics(portfolios: PropertyPortfolios): PortfolioMetric[] {
-  const { commercial, residential } = portfolios;
-  const properties = allProperties(portfolios);
-
-  const corridors = Array.from(
-    new Set(
-      properties
-        .map((property) => {
-          const state = property.state?.trim().toUpperCase();
-          if (!state) return null;
-          return CORRIDOR_LABELS[state] ?? state;
-        })
-        .filter((label): label is string => Boolean(label)),
-    ),
+  const { commercial, residential, pipeline } = portfolios;
+  const holdings = [...commercial, ...residential];
+  const markets = new Set(
+    holdings.map((property) => property.state?.trim().toUpperCase()).filter(Boolean),
   );
 
-  const assetClasses = Array.from(
-    new Set(properties.map((property) => property.type?.trim()).filter(Boolean)),
-  ).slice(0, 4);
-
-  const metrics: PortfolioMetric[] = [
-    { value: `${commercial.length + residential.length}`, label: 'Portfolio Holdings' },
-  ];
-
-  if (corridors.length > 0) {
-    metrics.push({ value: corridors.join(' · '), label: 'Markets' });
-  }
-  if (assetClasses.length > 0) {
-    metrics.push({ value: assetClasses.join(' · '), label: 'Asset Diversification' });
-  }
-  metrics.push({ value: 'Long-Term Hold', label: 'Investment Horizon' });
-
-  return metrics;
+  return [
+    { value: `${holdings.length}`, label: 'Holdings' },
+    { value: `${commercial.length}`, label: 'Commercial Properties' },
+    { value: `${markets.size}`, label: 'Markets' },
+    { value: `${pipeline.length}`, label: 'Development Projects' },
+  ].filter((metric) => metric.value !== '0');
 }

@@ -18,6 +18,7 @@ import { DealRoomDrawer } from '@/components/properties/deal-room-drawer';
 import { PropertyCard } from '@/components/properties/property-card';
 import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
 import { PROPERTIES_PAGE_INTRO } from '@/data/hero-copy';
+import { SECTORS, sectorFor, type SectorSlug } from '@/lib/sectors';
 import type { Property, PropertyPortfolios } from '@/types/property';
 
 /** Full market name for a state actually present in the data; falls back to the raw code. */
@@ -612,6 +613,23 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
   const [selectedMarket, setSelectedMarket] = useState(CATALOG_FILTER_ALL);
   const [selectedAssetClass, setSelectedAssetClass] = useState(CATALOG_FILTER_ALL);
   const [quickViewProperty, setQuickViewProperty] = useState<Property | null>(null);
+  // Sector arrives from home-page links such as /properties?sector=retail.
+  const [selectedSector, setSelectedSector] = useState<SectorSlug | null>(null);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('sector');
+    if (slug && SECTORS.some((sector) => sector.slug === slug)) {
+      setSelectedSector(slug as SectorSlug);
+    }
+  }, []);
+
+  const clearSector = () => {
+    setSelectedSector(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('sector');
+    window.history.replaceState(null, '', url.toString());
+  };
+  const activeSector = SECTORS.find((sector) => sector.slug === selectedSector) ?? null;
 
   const filterableProperties = useMemo(
     () => [...commercialList, ...residentialList],
@@ -636,7 +654,8 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
     const matchesMarket = selectedMarket === CATALOG_FILTER_ALL || marketLabel(property) === selectedMarket;
     const matchesAssetClass =
       selectedAssetClass === CATALOG_FILTER_ALL || property.type?.trim() === selectedAssetClass;
-    return matchesMarket && matchesAssetClass;
+    const matchesSector = !selectedSector || sectorFor(property)?.slug === selectedSector;
+    return matchesMarket && matchesAssetClass && matchesSector;
   };
 
   const filteredCommercial = commercialList.filter(matchesFilters);
@@ -661,6 +680,22 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
           onSelectMarket={setSelectedMarket}
           onSelectAssetClass={setSelectedAssetClass}
         />
+        {activeSector && (
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-dark/50">
+              Sector
+            </span>
+            <button
+              type="button"
+              onClick={clearSector}
+              className="inline-flex items-center gap-2 border border-brand-dark/20 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-blue-dark transition-colors duration-300 hover:border-brand-gold-ink"
+              aria-label={`Remove sector filter: ${activeSector.name}`}
+            >
+              {activeSector.name}
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        )}
       </div>
 
       <PortfolioSection

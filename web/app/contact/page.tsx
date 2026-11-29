@@ -18,6 +18,7 @@ type ContactPageProps = {
     property?: string;
     propertyTitle?: string;
     status?: string;
+    type?: string;
   };
 };
 
@@ -119,6 +120,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               propertyId={propertyId}
               propertyTitle={propertyTitle}
               initialStatus={searchParams?.status}
+              initialType={searchParams?.type}
             />
           </div>
         </div>

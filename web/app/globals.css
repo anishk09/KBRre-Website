@@ -98,6 +98,12 @@
     @apply text-brand-gold;
   }
 
+  /* Playfair's default old-style figures look uneven at display sizes. */
+  .font-serif,
+  .heading-display {
+    font-variant-numeric: lining-nums;
+  }
+
   .heading-display {
     @apply font-serif text-brand-blue-dark tracking-tight;
   }
@@ -117,6 +123,11 @@
 
   .btn-outline {
     @apply inline-flex items-center justify-center rounded-none border border-brand-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.98];
+  }
+
+  /* Secondary CTA for light surfaces */
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center rounded-none border border-brand-dark/30 px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-blue-dark transition-all duration-300 hover:border-brand-dark hover:bg-brand-dark hover:text-white active:scale-[0.98];
   }
 
   /* Bronze conversion CTA for dark surfaces */

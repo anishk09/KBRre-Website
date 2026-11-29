@@ -12,11 +12,10 @@ import { NextResponse } from 'next/server';
 export const runtime = 'nodejs';
 
 const INQUIRY_TYPES = [
-  'Selling a property',
+  'General inquiry',
+  'Acquisition opportunity',
   'Leasing space',
   'Development partnership',
-  'Broker submission',
-  'General inquiry',
 ] as const;
 
 const LIMITS: Record<string, number> = {
