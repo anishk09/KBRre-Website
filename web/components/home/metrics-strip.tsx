@@ -13,10 +13,10 @@ export function MetricsStrip({ metrics }: { metrics: PortfolioMetric[] }) {
             key={metric.label}
             className="border-l border-white/10 px-6 py-6 first:border-l-0 lg:py-0"
           >
-            <p className="font-serif text-2xl font-semibold tabular-nums leading-tight tracking-tight text-white lg:text-3xl">
+            <p className="font-serif text-5xl font-medium tabular-nums leading-none tracking-tight text-white lg:text-7xl">
               {metric.value}
             </p>
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">
               {metric.label}
             </p>
           </div>

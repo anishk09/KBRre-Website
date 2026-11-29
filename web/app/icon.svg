@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#0A0A0C"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#C5A880" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="32" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" letter-spacing="-1" fill="#FFFFFF">KBR</text>
+  <rect x="22" y="43" width="20" height="3" fill="#C5A880"/>
+</svg>

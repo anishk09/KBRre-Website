@@ -19,15 +19,23 @@ export function Footer() {
   return (
     <footer className="w-full max-w-full shrink-0 overflow-x-hidden border-t border-brand-gold/20 bg-brand-blue-dark text-white">
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5 lg:gap-16">
           {/* Column 1: brand mark + overview */}
-          <div>
+          <div className="lg:col-span-2">
             <Link href="/" className="relative block">
               <Logo variant="light" />
             </Link>
-            <p className="mt-5 max-w-xs text-base leading-relaxed text-white/75">
-              A privately held investment firm acquiring and operating commercial and
-              residential real estate in Northwest Arkansas, Oklahoma, and New Jersey.
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+              {siteConfig.descriptor.map((item, index) => (
+                <span key={item} className="whitespace-nowrap">
+                  {index > 0 && <span aria-hidden="true"> · </span>}
+                  {item}
+                </span>
+              ))}
+            </p>
+            <p className="mt-4 max-w-xs text-base leading-relaxed text-white/75">
+              A privately held real estate firm that acquires, develops, and directly manages
+              commercial and residential property.
             </p>
           </div>
 

@@ -15,16 +15,19 @@ export const siteConfig = {
     fullName: 'KBR Real Estate Group',
     tagline: 'A Private Real Estate Investment & Holdings Firm',
   },
+  /** Corporate descriptor shown beneath the brand in the footer and home thesis. */
+  descriptor: ['Investments', 'Acquisitions', 'Development', 'Asset Management'],
   navLinks: [
-    { label: 'Home', href: '/' },
     {
-      label: 'Properties',
+      label: 'Portfolio',
       href: '/properties',
       subMenu: [
-        { label: 'Active Portfolio', href: '/properties' },
-        { label: 'Future Developments', href: '/pipeline' },
+        { label: 'Properties', href: '/properties' },
+        { label: 'Developments', href: '/pipeline' },
       ],
     },
+    { label: 'Strategy', href: '/strategy' },
+    { label: 'Leasing', href: '/leasing' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ] satisfies SiteLink[],
@@ -32,15 +35,17 @@ export const siteConfig = {
     {
       title: 'Company',
       links: [
-        { label: 'About Us', href: '/about' },
+        { label: 'About', href: '/about' },
+        { label: 'Investment Strategy', href: '/strategy' },
         { label: 'Contact', href: '/contact' },
       ],
     },
     {
-      title: 'Holdings',
+      title: 'Portfolio',
       links: [
-        { label: 'Portfolio Overview', href: '/properties' },
-        { label: 'Development Pipeline', href: '/pipeline' },
+        { label: 'Properties', href: '/properties' },
+        { label: 'Developments', href: '/pipeline' },
+        { label: 'Leasing', href: '/leasing' },
       ],
     },
   ] satisfies FooterSection[],
@@ -49,7 +54,7 @@ export const siteConfig = {
     { label: 'Terms of Use', href: '/terms' },
   ] satisfies SiteLink[],
   contact: {
-    phoneLabel: 'Business Line',
+    phoneLabel: 'Office',
     phone: '(732) 924-1308',
     address: '6 Bridge St, Building C, Metuchen, NJ 08840',
   },

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -18,6 +18,7 @@ import { DealRoomDrawer } from '@/components/properties/deal-room-drawer';
 import { PropertyCard } from '@/components/properties/property-card';
 import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
 import { PROPERTIES_PAGE_INTRO } from '@/data/hero-copy';
+import { SECTORS, sectorFor, type SectorSlug } from '@/lib/sectors';
 import type { Property, PropertyPortfolios } from '@/types/property';
 
 /** Full market name for a state actually present in the data; falls back to the raw code. */
@@ -238,7 +239,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
       <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-none bg-neutral-100 md:h-36 md:w-56">
         {imageUrl ? (
           <>
-            <div className="absolute inset-0 animate-pulse bg-neutral-100" aria-hidden="true" />
+            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
             <Image
               src={imageUrl}
               alt={title}
@@ -270,7 +271,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
           <div className="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 md:text-right">
             {metrics.map(({ label, value }) => (
               <div key={label}>
-                <p className="text-[10px] font-semibold uppercase text-brand-gold">{label}</p>
+                <p className="text-[11px] font-semibold uppercase text-brand-gold">{label}</p>
                 <p className="mt-0.5 font-sans text-sm font-medium tabular-nums text-brand-dark">
                   {value}
                 </p>
@@ -279,7 +280,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
           </div>
         )}
         <span className="mt-4 text-sm font-semibold text-brand-blue-dark transition-colors group-hover:text-brand-gold md:mt-3">
-          View Asset &rarr;
+          View Property &rarr;
         </span>
       </div>
     </Link>
@@ -394,7 +395,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
       <div className="flex flex-col justify-between lg:col-span-5">
         <div>
           <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
-            FUTURE LOTS (FOR BUILDING ENVELOPE)
+            {project.type || 'Proposed Development'}
           </span>
           <h3 className="mb-4 mt-2 font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
             {project.title}
@@ -408,7 +409,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
 
         <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-gold">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-gold">
               Status
             </span>
             <span className="text-sm font-medium tabular-nums text-white">
@@ -416,7 +417,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
             </span>
           </div>
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-gold">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-gold">
               Location
             </span>
             <span className="text-sm font-medium text-white">
@@ -424,7 +425,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
             </span>
           </div>
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-brand-gold">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-gold">
               Asset Class
             </span>
             <span className="text-sm font-medium text-white">
@@ -612,6 +613,23 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
   const [selectedMarket, setSelectedMarket] = useState(CATALOG_FILTER_ALL);
   const [selectedAssetClass, setSelectedAssetClass] = useState(CATALOG_FILTER_ALL);
   const [quickViewProperty, setQuickViewProperty] = useState<Property | null>(null);
+  // Sector arrives from home-page links such as /properties?sector=retail.
+  const [selectedSector, setSelectedSector] = useState<SectorSlug | null>(null);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('sector');
+    if (slug && SECTORS.some((sector) => sector.slug === slug)) {
+      setSelectedSector(slug as SectorSlug);
+    }
+  }, []);
+
+  const clearSector = () => {
+    setSelectedSector(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('sector');
+    window.history.replaceState(null, '', url.toString());
+  };
+  const activeSector = SECTORS.find((sector) => sector.slug === selectedSector) ?? null;
 
   const filterableProperties = useMemo(
     () => [...commercialList, ...residentialList],
@@ -636,7 +654,8 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
     const matchesMarket = selectedMarket === CATALOG_FILTER_ALL || marketLabel(property) === selectedMarket;
     const matchesAssetClass =
       selectedAssetClass === CATALOG_FILTER_ALL || property.type?.trim() === selectedAssetClass;
-    return matchesMarket && matchesAssetClass;
+    const matchesSector = !selectedSector || sectorFor(property)?.slug === selectedSector;
+    return matchesMarket && matchesAssetClass && matchesSector;
   };
 
   const filteredCommercial = commercialList.filter(matchesFilters);
@@ -661,6 +680,22 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
           onSelectMarket={setSelectedMarket}
           onSelectAssetClass={setSelectedAssetClass}
         />
+        {activeSector && (
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-dark/50">
+              Sector
+            </span>
+            <button
+              type="button"
+              onClick={clearSector}
+              className="inline-flex items-center gap-2 border border-brand-dark/20 bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-blue-dark transition-colors duration-300 hover:border-brand-gold-ink"
+              aria-label={`Remove sector filter: ${activeSector.name}`}
+            >
+              {activeSector.name}
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        )}
       </div>
 
       <PortfolioSection

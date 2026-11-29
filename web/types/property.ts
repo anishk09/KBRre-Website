@@ -16,6 +16,9 @@ export interface PropertyRow {
   imageUrl?: string;
   featured?: string;
   description?: string;
+  /** Optional sheet columns for richer property pages. */
+  acres?: string;
+  yearBuilt?: string;
 }
 
 export type PortfolioType = 'commercial' | 'residential' | 'pipeline';
@@ -38,6 +41,8 @@ export interface Property {
   featured: boolean;
   portfolio: PortfolioType;
   description?: string;
+  acres?: string;
+  yearBuilt?: string;
   /** Display-ready estimated value from the sheet (string or formatted fallback). */
   estimatedValue?: string;
 }

@@ -91,6 +91,8 @@ function normalizePropertyRow(raw: Record<string, string | undefined>): Property
     imageUrl: normalized.imageurl ?? normalized.image_url ?? '',
     featured: normalized.featured ?? '',
     description: normalized.description ?? '',
+    acres: normalized.acres ?? normalized.acreage ?? '',
+    yearBuilt: normalized.yearbuilt ?? normalized['year built'] ?? '',
   };
 }
 
@@ -110,6 +112,25 @@ function formatEstimatedValueDisplay(
   return '';
 }
 
+/**
+ * Normalizes inconsistent asset-type labels from the sheet ("WareHouse",
+ * "residential (multi-family)") into title case, keeping all-caps tokens such as
+ * "NNN" or "R-1" intact.
+ */
+const MINOR_WORDS = new Set(['and', 'or', 'of', 'with', 'for', 'the', 'a', 'an', 'in', 'on']);
+
+export function formatTypeLabel(value: string): string {
+  return value
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/[A-Za-z][A-Za-z']*/g, (word, offset: number) => {
+      if (word.length > 1 && word === word.toUpperCase()) return word;
+      const lower = word.toLowerCase();
+      if (offset > 0 && MINOR_WORDS.has(lower)) return lower;
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    });
+}
+
 function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property | null {
   const id = row.id?.trim();
   const title = row.title?.trim();
@@ -125,7 +146,7 @@ function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property 
     id,
     title,
     status: row.status?.trim() ?? '',
-    type: row.type?.trim() ?? '',
+    type: formatTypeLabel(row.type ?? ''),
     price: parsedPrice,
     street: row.street?.trim() ?? '',
     city: row.city?.trim() ?? '',
@@ -137,6 +158,8 @@ function parsePropertyRow(row: PropertyRow, portfolio: PortfolioType): Property 
     imageUrl: resolveImageUrl(id, row.imageUrl?.trim() ?? '', portfolio),
     featured: parseBoolean(row.featured),
     description: row.description?.trim() ?? '',
+    acres: row.acres?.trim() ?? '',
+    yearBuilt: row.yearBuilt?.trim() ?? '',
     estimatedValue: formatEstimatedValueDisplay(row, parsedPrice),
     portfolio,
   };

@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect } from 'react';
 
@@ -43,7 +43,9 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
   return (
     <div
       aria-hidden={!isOpen}
-      className={`fixed inset-0 z-50 ${isOpen ? '' : 'pointer-events-none'}`}
+      className={`fixed inset-0 z-50 transition-[visibility] duration-300 ${
+        isOpen ? 'visible' : 'pointer-events-none invisible'
+      }`}
     >
       {/* Backdrop */}
       <div
@@ -94,7 +96,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
             </div>
 
             <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
                 {property.type || 'Asset'}
               </p>
               <h3 className="mt-2 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
@@ -108,7 +110,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
                 <div className="mt-6 grid grid-cols-2 gap-4 border-t border-brand-dark/10 pt-6">
                   {metrics.map((metric) => (
                     <div key={metric.label}>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
                         {metric.label}
                       </p>
                       <p className="mt-1 text-sm font-medium tabular-nums text-brand-dark">
@@ -121,7 +123,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
 
               <div className="mt-auto flex flex-col gap-3 pt-8">
                 <Link href={buildPropertyInquiryUrl(property)} className="btn-primary w-full text-center">
-                  Inquire About This Asset
+                  Ask About This Property
                 </Link>
                 <Link
                   href={`/properties/${property.id}`}

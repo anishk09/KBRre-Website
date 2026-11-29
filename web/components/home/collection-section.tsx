@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 
 import type { Property } from '@/types/property';
@@ -54,7 +54,7 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
                     </p>
                   )}
                   <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-white">
-                    Explore Asset →
+                    View Property →
                   </p>
                 </div>
               </div>
@@ -72,7 +72,7 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
         </div>
 
         <div className="mt-16">
-          <Link href="/properties" className="btn-outline">
+          <Link href="/properties" className="btn-outline-dark">
             View Full Portfolio
           </Link>
         </div>
