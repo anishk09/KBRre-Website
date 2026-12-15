@@ -46,7 +46,7 @@ function scrollToPipelineAnchor() {
     ? document.getElementById('pipeline')
     : document.querySelector('[data-pipeline-anchor]');
 
-  target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target?.scrollIntoView({ block: 'start' });
 }
 
 function usePipelineHashScroll() {
@@ -248,7 +248,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
               src={imageUrl}
               alt={title}
               fill
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]"
               sizes="(max-width: 768px) 100vw, 224px"
               unoptimized
             />
@@ -385,7 +385,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
               src={imageSrc}
               alt={project.title}
               fill
-              className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+              className="object-contain transition-transform duration-300 ease-out-strong group-hover:scale-[1.02]"
               sizes="(max-width: 1024px) 100vw, 58vw"
               unoptimized
             />

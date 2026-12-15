@@ -77,7 +77,7 @@ export function HeroIndexBar({
         containerRect.left +
         container.scrollLeft -
         (container.clientWidth - target.clientWidth) / 2;
-      container.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+      container.scrollTo({ left: Math.max(0, offset) });
     }
   }, [activeIndex]);
 
@@ -90,7 +90,7 @@ export function HeroIndexBar({
   const scrollByColumns = (direction: 1 | -1) => {
     const container = scrollRef.current;
     if (!container) return;
-    container.scrollBy({ left: direction * container.clientWidth * 0.8, behavior: 'smooth' });
+    container.scrollBy({ left: direction * container.clientWidth * 0.8 });
   };
 
   return (
@@ -157,7 +157,7 @@ export function HeroIndexBar({
 
         <div
           ref={scrollRef}
-          className="snap-carousel flex flex-1 overflow-x-auto scroll-smooth"
+          className="snap-carousel flex flex-1 overflow-x-auto motion-safe:scroll-smooth"
         >
           {slideDeck.map((slide, index) => {
             const isActive = index === activeIndex;
@@ -178,7 +178,7 @@ export function HeroIndexBar({
                   <span
                     key={`${activeIndex}-${isPlaying}`}
                     aria-hidden="true"
-                    className="absolute left-0 top-0 h-[2px] bg-brand-gold [animation:hero-index-progress_linear_forwards]"
+                    className="absolute inset-x-0 top-0 h-[2px] origin-left bg-brand-gold [animation:hero-index-progress_linear_forwards]"
                     style={{
                       animationDuration: `${rotationMs}ms`,
                       animationPlayState: isPlaying ? 'running' : 'paused',

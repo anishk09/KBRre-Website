@@ -92,7 +92,8 @@ export function Navbar() {
                 >
                   {link.label}
                 </button>
-                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                {/* Hover is deliberately not pointer-gated: touch tablets open this menu via emulated hover. */}
+                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 -translate-y-1 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-[opacity,transform,visibility] duration-200 ease-out-strong before:absolute before:inset-x-0 before:-top-3 before:h-3 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 [.group:hover_&]:visible [.group:hover_&]:translate-y-0 [.group:hover_&]:opacity-100">
                   {link.subMenu.map((subLink) => (
                     <Link
                       key={getSubLinkKey(subLink)}
@@ -169,7 +170,7 @@ export function Navbar() {
         id="mobile-nav"
         aria-label="Mobile navigation"
         className={cn(
-          'fixed inset-0 z-50 flex h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-brand-dark p-6 transition-[opacity,visibility] duration-300 md:hidden',
+          'fixed inset-0 z-50 flex h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-brand-dark p-6 transition-[opacity,visibility] duration-200 md:hidden',
           mobileOpen
             ? 'visible pointer-events-auto opacity-100'
             : 'invisible pointer-events-none opacity-0'
@@ -205,10 +206,10 @@ export function Navbar() {
               <li
                 key={getNavItemKey(link)}
                 className={cn(
-                  'transition-all duration-500',
+                  'transition-[opacity,transform] duration-300 ease-out-strong',
                   mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
                 )}
-                style={{ transitionDelay: mobileOpen ? `${100 + index * 60}ms` : '0ms' }}
+                style={{ transitionDelay: mobileOpen ? `${40 + index * 40}ms` : '0ms' }}
               >
                 {hasSubMenu(link) ? (
                   <>
@@ -259,10 +260,10 @@ export function Navbar() {
 
         <div
           className={cn(
-            'pb-[env(safe-area-inset-bottom)] transition-all duration-500',
+            'pb-[env(safe-area-inset-bottom)] transition-[opacity,transform] duration-300 ease-out-strong',
             mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           )}
-          style={{ transitionDelay: mobileOpen ? '340ms' : '0ms' }}
+          style={{ transitionDelay: mobileOpen ? '200ms' : '0ms' }}
         >
           <Link href="/contact#contact-form" className="btn-gold w-full" onClick={closeMobileMenu}>
             Get in Touch

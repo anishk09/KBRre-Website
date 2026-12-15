@@ -38,7 +38,7 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
                   alt={property.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover saturate-[0.75] transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:saturate-100"
+                  className="object-cover saturate-[0.75] transition-[transform,filter] duration-300 ease-out-strong group-hover:scale-[1.03] group-hover:saturate-100 group-focus-visible:saturate-100"
                   unoptimized
                 />
                 <div className="image-scrim" />
@@ -47,7 +47,7 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
                   {String(index + 1).padStart(2, '0')}
                 </p>
 
-                <div className="absolute inset-x-0 bottom-0 translate-y-2 p-6 opacity-0 transition-all duration-700 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute inset-x-0 bottom-0 p-6 transition-[transform,opacity] duration-300 ease-out-strong group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:translate-y-2 [@media(hover:hover)_and_(pointer:fine)]:opacity-0">
                   {formatSpecLine(property) && (
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
                       {formatSpecLine(property)}

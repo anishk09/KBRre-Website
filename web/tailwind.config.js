@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Touch browsers fake a sticky :hover on tap; only emit hover styles for real pointers.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -44,6 +46,10 @@ module.exports = {
       boxShadow: {
         premium: '0 1px 0 rgba(10, 10, 12, 0.04)',
         'premium-lg': '0 1px 0 rgba(10, 10, 12, 0.06)',
+      },
+      transitionTimingFunction: {
+        'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',
       },
       letterSpacing: {
         luxury: '0.08em',

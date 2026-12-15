@@ -49,8 +49,10 @@
     @apply text-brand-blue transition-colors duration-200;
   }
 
-  a:hover {
-    @apply text-brand-gold;
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      @apply text-brand-gold;
+    }
   }
 
   a:focus-visible,
@@ -90,6 +92,7 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -117,27 +120,39 @@
     @apply text-brand-gold;
   }
 
+  .btn-primary,
+  .btn-outline,
+  .btn-outline-dark,
+  .btn-gold,
+  .btn-ghost-light {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      transform 160ms theme('transitionTimingFunction.out-strong');
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-none bg-brand-blue-dark px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-white transition-all duration-300 hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.98];
+    @apply inline-flex items-center justify-center rounded-none bg-brand-blue-dark px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-white hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.98];
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center rounded-none border border-brand-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.98];
+    @apply inline-flex items-center justify-center rounded-none border border-brand-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-gold hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.98];
   }
 
   /* Secondary CTA for light surfaces */
   .btn-outline-dark {
-    @apply inline-flex items-center justify-center rounded-none border border-brand-dark/30 px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-blue-dark transition-all duration-300 hover:border-brand-dark hover:bg-brand-dark hover:text-white active:scale-[0.98];
+    @apply inline-flex items-center justify-center rounded-none border border-brand-dark/30 px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-blue-dark hover:border-brand-dark hover:bg-brand-dark hover:text-white active:scale-[0.98];
   }
 
   /* Bronze conversion CTA for dark surfaces */
   .btn-gold {
-    @apply inline-flex items-center justify-center rounded-none bg-brand-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-blue-dark transition-all duration-300 hover:bg-white active:scale-[0.98];
+    @apply inline-flex items-center justify-center rounded-none bg-brand-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-blue-dark hover:bg-white active:scale-[0.98];
   }
 
   /* Ghost CTA for imagery / dark hero surfaces */
   .btn-ghost-light {
-    @apply inline-flex items-center justify-center rounded-none border border-white/40 px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-brand-blue-dark active:scale-[0.98];
+    @apply inline-flex items-center justify-center rounded-none border border-white/40 px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-white hover:border-white hover:bg-white hover:text-brand-blue-dark active:scale-[0.98];
   }
 
   .card-premium {
@@ -177,8 +192,10 @@
     @apply text-white/80;
   }
 
-  .section-navy a:not([class*='btn']):hover {
-    @apply text-brand-gold;
+  @media (hover: hover) and (pointer: fine) {
+    .section-navy a:not([class*='btn']):hover {
+      @apply text-brand-gold;
+    }
   }
 
   .divider-gold {
@@ -232,10 +249,10 @@
 
 @keyframes hero-index-progress {
   from {
-    width: 0%;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 

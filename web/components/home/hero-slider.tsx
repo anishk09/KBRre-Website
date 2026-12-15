@@ -191,7 +191,7 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
           <div
             key={slide.id || `slide-${index}`}
             aria-hidden={!isActive}
-            className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[600ms] ease-in-out ${
               isActive ? 'opacity-100' : 'opacity-0'
             }`}
           >

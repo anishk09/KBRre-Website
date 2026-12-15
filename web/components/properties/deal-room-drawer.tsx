@@ -43,15 +43,15 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
   return (
     <div
       aria-hidden={!isOpen}
-      className={`fixed inset-0 z-50 transition-[visibility] duration-300 ${
-        isOpen ? 'visible' : 'pointer-events-none invisible'
+      className={`fixed inset-0 z-50 transition-[visibility] ${
+        isOpen ? 'visible duration-300' : 'pointer-events-none invisible duration-200'
       }`}
     >
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-brand-dark/60 backdrop-blur-sm transition-opacity duration-300 ${
-          isOpen ? 'opacity-100' : 'opacity-0'
+        className={`absolute inset-0 bg-brand-dark/60 backdrop-blur-sm transition-opacity ease-out-strong ${
+          isOpen ? 'opacity-100 duration-300' : 'opacity-0 duration-200'
         }`}
       />
 
@@ -60,8 +60,8 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-label={property ? `Quick view of ${property.title}` : 'Quick view'}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto border-l border-brand-dark/10 bg-white shadow-2xl transition-transform duration-300 ease-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto border-l border-brand-dark/10 bg-white shadow-2xl transition-transform ease-drawer ${
+          isOpen ? 'translate-x-0 duration-300' : 'translate-x-full duration-200'
         }`}
       >
         <button
