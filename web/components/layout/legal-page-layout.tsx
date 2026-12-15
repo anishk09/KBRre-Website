@@ -22,7 +22,7 @@ export function LegalPageLayout({
         <h1 className="heading-display mt-3">{title}</h1>
         <p className="mt-4 text-sm text-brand-dark/60">{dateLabel}</p>
 
-        <article className="legal-prose mt-12 max-w-3xl lg:max-w-4xl">{children}</article>
+        <article className="legal-prose mt-12 max-w-xl">{children}</article>
       </section>
     </InteriorPageShell>
   );

@@ -46,6 +46,7 @@
 
   p {
     @apply text-brand-dark/80 leading-relaxed;
+    text-wrap: pretty;
   }
 
   a {
@@ -240,6 +241,7 @@
 
   .legal-prose li {
     @apply leading-relaxed;
+    text-wrap: pretty;
   }
 
   .legal-prose strong {
