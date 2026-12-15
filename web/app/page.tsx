@@ -66,6 +66,7 @@ export default async function HomePage() {
               overline="Featured Listings"
               title="Curated Portfolio"
               count={featuredListings.length}
+              imageUrl={featuredListings[0]?.imageUrl}
             />
             {featuredListings.map((property, index) => (
               <MobileImmersivePanel
