@@ -66,7 +66,7 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
 
       <label className="block">
         <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
-          Phone <span className="normal-case tracking-normal text-brand-dark/50">(optional)</span>
+          Phone <span className="normal-case tracking-normal text-brand-dark/70">(optional)</span>
         </span>
         <input
           type="tel"

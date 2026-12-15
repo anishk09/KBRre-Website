@@ -259,7 +259,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
           {title}
         </h3>
         {overline && (
-          <p className="mt-2 font-sans text-xs uppercase tracking-widest text-brand-dark/50">
+          <p className="mt-2 font-sans text-xs uppercase tracking-widest text-brand-dark/70">
             {overline}
           </p>
         )}
@@ -314,13 +314,13 @@ function MobileResidentialLedgerPanel({ properties }: { properties: Property[] }
   return (
     <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always flex-col overflow-hidden md:hidden">
       <div className="shrink-0 border-b border-brand-dark/10 px-6 pb-6 pt-8">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold-ink">
           Portfolio
         </p>
         <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
           Residential Properties
         </h2>
-        <p className="mt-2 font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+        <p className="mt-2 font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/70">
           {sorted.length} {sorted.length === 1 ? 'Asset' : 'Assets'}
         </p>
       </div>
@@ -350,7 +350,7 @@ function ResidentialPortfolioSection({
           {title}
         </h2>
         {safeProperties.length > 0 && (
-          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/70">
             {safeProperties.length} {safeProperties.length === 1 ? 'Asset' : 'Assets'}
           </p>
         )}
@@ -446,7 +446,7 @@ function DevelopmentPipelineSection({ projects }: { projects: Property[] }) {
     <section id="pipeline" className="mt-16 w-full scroll-mt-24 md:mt-24">
       <div className="mb-8 flex items-baseline justify-between border-b border-brand-dark/10 pb-4">
         <h2 className="font-serif text-3xl font-bold text-brand-blue-dark">Development Pipeline</h2>
-        <span className="font-sans text-sm uppercase tracking-wider text-brand-dark/50 tabular-nums">
+        <span className="font-sans text-sm uppercase tracking-wider text-brand-dark/70 tabular-nums">
           {projects.length} {projects.length === 1 ? 'Project' : 'Projects'}
         </span>
       </div>
@@ -580,7 +580,7 @@ function PortfolioSection({
           {title}
         </h2>
         {safeProperties.length > 0 && (
-          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/70">
             {safeProperties.length} {safeProperties.length === 1 ? 'Asset' : 'Assets'}
           </p>
         )}
