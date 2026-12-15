@@ -237,13 +237,13 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
   return (
     <Link
       href={`/properties/${property.id}`}
-      className="group flex flex-col items-start gap-6 py-8 transition-colors duration-300 hover:bg-brand-alabaster md:flex-row md:items-center md:gap-8"
+      className="group flex flex-col items-start gap-6 py-8 transition-colors duration-200 hover:bg-brand-alabaster md:flex-row md:items-center md:gap-8"
       aria-label={`View listing for ${title}`}
     >
       <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-none bg-neutral-100 md:h-36 md:w-56">
         {imageUrl ? (
           <>
-            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+            <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
             <Image
               src={imageUrl}
               alt={title}
@@ -377,7 +377,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
   const location = [project.city, project.state].filter(Boolean).join(', ');
 
   return (
-    <div className="group grid w-full grid-cols-1 gap-8 rounded-none border border-white/10 bg-brand-dark p-6 text-white transition-colors duration-300 hover:border-brand-gold/30 md:p-8 lg:grid-cols-12">
+    <div className="grid w-full grid-cols-1 gap-8 rounded-none border border-white/10 bg-brand-dark p-6 text-white md:p-8 lg:grid-cols-12">
       <div className="relative h-64 w-full overflow-hidden rounded-none border border-white/5 bg-brand-dark sm:h-96 lg:col-span-7">
         {imageSrc ? (
           <>
@@ -385,7 +385,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
               src={imageSrc}
               alt={project.title}
               fill
-              className="object-contain transition-transform duration-300 ease-out-strong group-hover:scale-[1.02]"
+              className="object-contain"
               sizes="(max-width: 1024px) 100vw, 58vw"
               unoptimized
             />

@@ -28,7 +28,11 @@
       { "name": "premium-lg", "value": "0 1px 0 rgba(10, 10, 12, 0.06)", "purpose": "Slightly stronger hairline offset for larger surfaces." }
     ],
     "motion": [
-      { "name": "duration-standard", "value": "300ms", "purpose": "Standard hover/transition duration across buttons, links, and cards." },
+      { "name": "duration-hover", "value": "200ms", "purpose": "Hover color changes, dropdowns, and disclosure." },
+      { "name": "duration-press", "value": "160ms", "purpose": "Button press feedback." },
+      { "name": "duration-enter", "value": "300ms", "purpose": "Photo zoom and drawer entrance; drawer exit is 200ms." },
+      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entrances, presses, and zooms." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Quick View drawer." },
       { "name": "press-scale", "value": "scale(0.98)", "purpose": "Active-state press feedback on all buttons." },
       { "name": "reduced-motion", "value": "0.01ms", "purpose": "Collapses all animation/transition durations when prefers-reduced-motion is set." }
     ],

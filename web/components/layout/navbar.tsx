@@ -84,7 +84,7 @@ export function Navbar() {
                 <button
                   type="button"
                   className={cn(
-                    'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
+                    'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-200',
                     isPropertiesNavActive ? 'text-brand-gold' : 'text-white/80 hover:text-brand-gold'
                   )}
                   aria-haspopup="true"
@@ -98,7 +98,7 @@ export function Navbar() {
                     <Link
                       key={getSubLinkKey(subLink)}
                       href={subLink.href}
-                      className="font-sans text-xs font-semibold uppercase tracking-widest text-white/80 transition-colors duration-300 hover:text-brand-gold"
+                      className="font-sans text-xs font-semibold uppercase tracking-widest text-white/80 transition-colors duration-200 hover:text-brand-gold"
                     >
                       {subLink.label}
                     </Link>
@@ -110,7 +110,7 @@ export function Navbar() {
                 key={getNavItemKey(link)}
                 href={link.href}
                 className={cn(
-                  'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-300',
+                  'rounded-none px-4 py-2 text-sm font-medium uppercase tracking-luxury transition-colors duration-200',
                   isActive(link.href) ? 'text-brand-gold' : 'text-white/80 hover:text-brand-gold'
                 )}
               >
@@ -128,7 +128,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="relative z-50 inline-flex items-center justify-center rounded-none p-2 text-white/80 transition-colors duration-300 hover:bg-white/10 hover:text-brand-gold md:hidden"
+          className="relative z-50 inline-flex items-center justify-center rounded-none p-2 text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-brand-gold md:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           aria-label="Open menu"
@@ -159,7 +159,7 @@ export function Navbar() {
           instead of just popping out of existence. */}
       <div
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-full h-48 origin-top bg-[linear-gradient(to_bottom,rgba(10,10,12,1)_0%,rgba(10,10,12,0.55)_25%,rgba(10,10,12,0.22)_50%,rgba(10,10,12,0.07)_75%,rgba(10,10,12,0)_100%)] transition-transform duration-500 ease-in-out sm:h-56',
+          'pointer-events-none absolute inset-x-0 top-full h-48 origin-top bg-[linear-gradient(to_bottom,rgba(10,10,12,1)_0%,rgba(10,10,12,0.55)_25%,rgba(10,10,12,0.22)_50%,rgba(10,10,12,0.07)_75%,rgba(10,10,12,0)_100%)] transition-transform duration-300 ease-out-strong sm:h-56',
           isHome ? 'scale-y-100' : 'scale-y-0'
         )}
         aria-hidden="true"
@@ -183,7 +183,7 @@ export function Navbar() {
           </Link>
           <button
             type="button"
-            className="relative z-50 inline-flex items-center justify-center rounded-none p-3 text-white/80 transition-colors duration-300 hover:text-brand-gold"
+            className="relative z-50 inline-flex items-center justify-center rounded-none p-3 text-white/80 transition-colors duration-200 hover:text-brand-gold"
             aria-label="Close menu"
             onClick={closeMobileMenu}
           >
@@ -229,7 +229,7 @@ export function Navbar() {
                         <li key={getSubLinkKey(subLink)}>
                           <Link
                             href={subLink.href}
-                            className="font-sans text-base uppercase tracking-wider text-white/60 transition-colors duration-300 hover:text-brand-gold"
+                            className="font-sans text-base uppercase tracking-wider text-white/60 transition-colors duration-200 hover:text-brand-gold"
                             onClick={closeMobileMenu}
                           >
                             {subLink.label}
@@ -242,7 +242,7 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     className={cn(
-                      'block border-b border-white/10 py-4 font-sans text-lg font-semibold uppercase tracking-luxury transition-colors duration-300',
+                      'block border-b border-white/10 py-4 font-sans text-lg font-semibold uppercase tracking-luxury transition-colors duration-200',
                       isActive(link.href) ? 'text-brand-gold' : 'text-white hover:text-brand-gold'
                     )}
                     onClick={closeMobileMenu}

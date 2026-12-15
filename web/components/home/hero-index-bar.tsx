@@ -119,7 +119,7 @@ export function HeroIndexBar({
             onClick={onTogglePlay}
             aria-pressed={userPaused}
             aria-label={userPaused ? 'Resume slideshow' : 'Pause slideshow'}
-            className="flex h-11 w-11 items-center justify-center border border-white/25 text-white/80 transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold"
+            className="flex h-11 w-11 items-center justify-center border border-white/25 text-white/80 transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold"
           >
             {userPaused ? (
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
@@ -134,7 +134,7 @@ export function HeroIndexBar({
         )}
         <Link
           href={`/properties/${activeSlide.id}`}
-          className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:text-brand-gold"
+          className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-200 hover:text-brand-gold"
         >
           View Asset →
         </Link>
@@ -149,7 +149,7 @@ export function HeroIndexBar({
             type="button"
             onClick={() => scrollByColumns(-1)}
             aria-label="Previous properties"
-            className="hidden shrink-0 items-center border-r border-white/10 px-3 text-white/50 transition-colors duration-300 hover:text-brand-gold sm:flex"
+            className="hidden shrink-0 items-center border-r border-white/10 px-3 text-white/50 transition-colors duration-200 hover:text-brand-gold sm:flex"
           >
             <ChevronIcon direction="left" />
           </button>
@@ -186,7 +186,7 @@ export function HeroIndexBar({
                   />
                 )}
                 <p
-                  className={`truncate text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 sm:text-xs ${
+                  className={`truncate text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200 sm:text-xs ${
                     isActive ? 'text-brand-gold' : 'text-white/50'
                   }`}
                 >
@@ -203,7 +203,7 @@ export function HeroIndexBar({
             type="button"
             onClick={() => scrollByColumns(1)}
             aria-label="Next properties"
-            className="hidden shrink-0 items-center border-l border-white/10 px-3 text-white/50 transition-colors duration-300 hover:text-brand-gold sm:flex"
+            className="hidden shrink-0 items-center border-l border-white/10 px-3 text-white/50 transition-colors duration-200 hover:text-brand-gold sm:flex"
           >
             <ChevronIcon direction="right" />
           </button>

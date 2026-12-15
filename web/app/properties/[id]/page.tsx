@@ -36,7 +36,7 @@ export default async function PropertyDetailPage({
     <article className="mx-auto max-w-4xl px-4 py-16 pb-40 sm:px-6 md:py-24 md:pb-24 lg:px-8">
       {property.imageUrl && (
         <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-none border border-brand-dark/[0.06]">
-          <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+          <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
           <Image
             src={property.imageUrl}
             alt={property.title}

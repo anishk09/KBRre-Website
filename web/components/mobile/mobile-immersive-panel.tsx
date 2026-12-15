@@ -62,7 +62,7 @@ export function MobileImmersivePanel({
     <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden">
       {imageUrl?.trim() ? (
         <>
-          <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+          <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
           <Image
             src={imageUrl.trim()}
             alt={imageAlt}

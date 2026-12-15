@@ -57,7 +57,7 @@ export function PropertyCard({
       >
         {imageUrl ? (
           <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+            <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
             <Image
               src={imageUrl}
               alt={title}
@@ -92,7 +92,7 @@ export function PropertyCard({
         <h2 className="mt-2 font-serif text-xl font-medium leading-snug tracking-tight text-brand-blue-dark">
           <Link
             href={`/properties/${property.id}`}
-            className="transition-colors duration-300 hover:text-brand-gold"
+            className="transition-colors duration-200 hover:text-brand-gold"
           >
             {title}
           </Link>
@@ -118,7 +118,7 @@ export function PropertyCard({
             <button
               type="button"
               onClick={() => onQuickView(property)}
-              className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-300 hover:text-brand-gold"
+              className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold"
             >
               Quick View
             </button>

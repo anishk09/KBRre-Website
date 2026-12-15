@@ -11,7 +11,7 @@ function ChevronIcon({ open }: { open: boolean }) {
       fill="none"
       strokeWidth={1.5}
       stroke="currentColor"
-      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-300 ${open ? 'rotate-90' : ''}`}
+      className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out-strong ${open ? 'rotate-90' : ''}`}
       aria-hidden="true"
     >
       <path strokeLinecap="round" strokeLinejoin="round" d="m9 5 7 7-7 7" />
@@ -48,7 +48,7 @@ function FilterGroup({
               type="button"
               onClick={() => onSelect(option)}
               aria-pressed={isActive}
-              className={`border-b-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
+              className={`border-b-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${
                 isActive
                   ? 'border-brand-gold text-brand-blue-dark'
                   : 'border-transparent text-brand-dark/50 hover:text-brand-blue-dark'
@@ -94,14 +94,14 @@ export function CatalogFilters({
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue-dark transition-colors duration-300 hover:text-brand-gold"
+        className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue-dark transition-colors duration-200 hover:text-brand-gold"
       >
         <ChevronIcon open={open} />
         Markets &amp; Assets
       </button>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+        className={`grid transition-[grid-template-rows] duration-200 ease-out-strong ${
           open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
         }`}
       >

@@ -142,6 +142,14 @@ Zero border-radius everywhere: cards, buttons, chips, status badges, and inputs 
 
 **Named Rule — The Squared Rule.** No element in this system ever has a rounded corner; sharpness is a deliberate signature evoking drafted, architectural precision, not an oversight to "fix."
 
+## Motion
+Quiet and quick; nothing bounces. Two curves, defined in `tailwind.config.js`: `ease-out-strong` (`cubic-bezier(0.23, 1, 0.32, 1)`) for anything entering, pressing, or zooming, and `ease-drawer` (`cubic-bezier(0.32, 0.72, 0, 1)`) for the Quick View drawer. Color changes use the default ease.
+- Hover color: 200ms. Button press: 160ms. Dropdowns and disclosure: 200ms. Photo zoom (1.03 at most): 300ms.
+- Drawer: 300ms in, 200ms out. Exits are always quicker than entrances.
+- Hero: 600ms crossfade with a slow linear drift; the only ambient motion on the site, always pausable.
+- Only clickable things respond to hover, and hover styles apply only to real pointers, never to touch.
+- Animate `transform` and `opacity`, never `width` or `all`. Loading states are static.
+
 ## Components
 **Buttons.** Character: flat, square-cornered, uppercase-labeled CTAs with a single accent swap on hover, never a shape change.
 - `btn-primary`: obsidian fill, white text. Hover inverts to bronze fill with obsidian text. Active presses to 98% scale.
@@ -149,12 +157,12 @@ Zero border-radius everywhere: cards, buttons, chips, status badges, and inputs 
 - `btn-outline-dark`: translucent obsidian border (30%), obsidian text — the secondary CTA on light surfaces. Hover fills solid obsidian with white text.
 - `btn-gold`: bronze fill, obsidian text — the primary conversion CTA on dark surfaces. Hover lightens to white.
 - `btn-ghost-light`: white border at 40% opacity, white text — for CTAs layered directly over hero photography. Hover fills white with obsidian text.
-- All variants share: `rounded-none`, `px-8 py-3.5` padding, `text-sm font-semibold uppercase` label typography at luxury tracking, `transition-all duration-300`, and an `active:scale-[0.98]` press.
+- All variants share: `rounded-none`, `px-8 py-3.5` padding, `text-sm font-semibold uppercase` label typography at luxury tracking, 200ms color transitions, and an `active:scale-[0.98]` press over 160ms.
 
 **Cards.** Character: a quiet white plane that only reveals itself through its border.
 - `card-premium`: white fill, 1px obsidian-at-10% border, no shadow. On hover the border brightens to bronze at 40% opacity — the only feedback, no lift or scale.
 
-**Property Card** (signature component). The system's most load-bearing component: an `article.card-premium` shell holding (top) a 4:3 image area with a pulse-skeleton placeholder behind the photo, a bottom-anchored dark scrim gradient for legible overlay text, and a status pill (white at 90%, blurred, top-left) when a status exists; (body) a numbered, bronze-ink overline ("01 / Retail"), a serif title at a smaller display size (breaking from the default sans Title role deliberately, as the one place property identity gets editorial weight), optional metadata chips, a muted location line, and a primary "Request Details" button pinned to the bottom of the card via flex `mt-auto` regardless of content length above it.
+**Property Card** (signature component). The system's most load-bearing component: an `article.card-premium` shell holding (top) a 4:3 image area with a static obsidian ground behind the photo while it loads, a bottom-anchored dark scrim gradient for legible overlay text, and a status pill (white at 90%, blurred, top-left) when a status exists; (body) a numbered, bronze-ink overline ("01 / Retail"), a serif title at a smaller display size (breaking from the default sans Title role deliberately, as the one place property identity gets editorial weight), optional metadata chips, a muted location line, and a primary "Request Details" button pinned to the bottom of the card via flex `mt-auto` regardless of content length above it.
 
 **Metadata Chip.** Character: a small factual tag, never decorative. Hairline-bordered, `rounded-none`, tiny uppercase label in muted ink followed by a tabular-nums value (sq ft, beds, baths).
 
@@ -169,7 +177,7 @@ Zero border-radius everywhere: cards, buttons, chips, status badges, and inputs 
 - **Do** reserve Playfair Display for genuinely editorial moments (the hero `<h1>`, property-card titles, occasional pull-quotes); leave every default heading in Plus Jakarta Sans.
 - **Do** use `#7E6239` (Bronze Ink), never raw `#C5A880`, for bronze text on alabaster or white.
 - **Do** convey depth with 1px hairline borders and the existing gradient washes, never with a blurred `box-shadow`.
-- **Do** keep transitions at 300ms with an `active:scale-[0.98]` press, and keep `prefers-reduced-motion` fully respected.
+- **Do** follow the Motion timings, keep the `active:scale-[0.98]` press, and keep `prefers-reduced-motion` fully respected, including in scripted scrolling.
 - **Do** keep the mobile snap-scroll rail on Home, Properties, and Developments as a distinct, intentional mobile pattern.
 - **Do** use real photography of actual KBR properties; where none exists yet, use a clearly labeled placeholder slot.
 

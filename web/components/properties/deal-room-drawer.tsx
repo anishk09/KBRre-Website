@@ -68,7 +68,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
           type="button"
           onClick={onClose}
           aria-label="Close quick view"
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-none border border-brand-dark/10 bg-white text-brand-blue-dark transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-none border border-brand-dark/10 bg-white text-brand-blue-dark transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold"
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -127,7 +127,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
                 </Link>
                 <Link
                   href={`/properties/${property.id}`}
-                  className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-300 hover:text-brand-gold"
+                  className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold"
                 >
                   See Full Details
                 </Link>

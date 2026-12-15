@@ -50,7 +50,7 @@ export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
 
   return (
     <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+      <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={flagshipImage}
         alt={flagshipSlide?.title || 'Flagship commercial property'}
@@ -181,7 +181,7 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
       }}
       className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
     >
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+      <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       {slideDeck.map((slide, index) => {
         const isActive = index === activeIndex;
         const backgroundSrc =
@@ -201,8 +201,10 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
               fill
               priority={index === 0}
               sizes="100vw"
-              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[12000ms] ease-out ${
-                isActive ? 'scale-105' : 'scale-100'
+              className={`absolute inset-0 h-full w-full object-cover transition-transform ease-linear ${
+                isActive
+                  ? 'scale-105 duration-[12000ms]'
+                  : 'scale-100 delay-[600ms] duration-0'
               }`}
               unoptimized
               fallbackSrc={PLACEHOLDER_IMAGE}
@@ -243,7 +245,7 @@ function DesktopDefaultHero() {
     <section
       className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
     >
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+      <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={PLACEHOLDER_IMAGE}
         alt="Commercial property entrance"
