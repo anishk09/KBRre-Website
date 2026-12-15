@@ -72,7 +72,7 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
         </div>
 
         <div className="mt-16">
-          <Link href="/properties" className="btn-outline">
+          <Link href="/properties" className="btn-outline-dark">
             View Full Portfolio
           </Link>
         </div>

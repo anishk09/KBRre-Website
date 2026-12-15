@@ -92,7 +92,7 @@ export function Navbar() {
                 >
                   {link.label}
                 </button>
-                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full z-50 mt-2 flex w-56 flex-col space-y-3 rounded-none border border-white/10 bg-brand-dark/95 p-4 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   {link.subMenu.map((subLink) => (
                     <Link
                       key={getSubLinkKey(subLink)}

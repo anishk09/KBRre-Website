@@ -22,6 +22,9 @@ module.exports = {
             DEFAULT: '#C5A880',
             light: '#D9C4A4',
             dark: '#A98A5E',
+            // Gold for text on light surfaces: #C5A880 is only 2.1:1 on alabaster;
+            // this deeper bronze is 5.2:1 (WCAG AA).
+            ink: '#7E6239',
           },
           dark: {
             DEFAULT: '#0A0A0C',
@@ -36,7 +39,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
+        serif: ['var(--font-serif)', 'Playfair Display', 'Georgia', 'serif'],
       },
       boxShadow: {
         premium: '0 1px 0 rgba(10, 10, 12, 0.04)',

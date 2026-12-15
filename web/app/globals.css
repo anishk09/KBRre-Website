@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -81,9 +79,29 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @layer components {
   .text-accent {
     @apply text-brand-gold;
+  }
+
+  /* Playfair's default old-style figures look uneven at display sizes. */
+  .font-serif,
+  .heading-display {
+    font-variant-numeric: lining-nums;
   }
 
   .heading-display {
@@ -91,7 +109,12 @@
   }
 
   .heading-overline {
-    @apply font-sans text-[11px] font-semibold uppercase tracking-widest text-brand-gold sm:text-xs sm:tracking-luxury;
+    @apply font-sans text-xs font-semibold uppercase tracking-widest text-brand-gold-ink sm:tracking-luxury;
+  }
+
+  .section-dark .heading-overline,
+  .section-navy .heading-overline {
+    @apply text-brand-gold;
   }
 
   .btn-primary {
@@ -100,6 +123,11 @@
 
   .btn-outline {
     @apply inline-flex items-center justify-center rounded-none border border-brand-gold px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.98];
+  }
+
+  /* Secondary CTA for light surfaces */
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center rounded-none border border-brand-dark/30 px-8 py-3.5 text-sm font-semibold uppercase tracking-luxury text-brand-blue-dark transition-all duration-300 hover:border-brand-dark hover:bg-brand-dark hover:text-white active:scale-[0.98];
   }
 
   /* Bronze conversion CTA for dark surfaces */

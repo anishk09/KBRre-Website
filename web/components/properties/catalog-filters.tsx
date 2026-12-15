@@ -36,7 +36,7 @@ function FilterGroup({
 
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
         {label}
       </p>
       <div className="mt-2 flex flex-wrap gap-x-1 gap-y-2">

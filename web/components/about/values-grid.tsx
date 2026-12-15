@@ -26,7 +26,7 @@ export function ValuesGrid() {
   return (
     <section className="mt-20 md:mt-28">
       <p className="heading-overline">What We Value</p>
-      <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-brand-blue-dark md:text-3xl">
+      <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark md:text-3xl">
         Principles Behind the Portfolio
       </h2>
 

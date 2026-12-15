@@ -10,14 +10,14 @@ type CtaBannerProps = {
 
 export function CtaBanner({ overline, heading, body, ctaLabel, ctaHref }: CtaBannerProps) {
   return (
-    <section className="hidden bg-brand-blue-dark py-20 md:block lg:py-24">
+    <section className="bg-brand-blue-dark py-16 md:py-20 lg:py-24">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:px-8">
         <div className="max-w-2xl">
           <div className="divider-gold" />
           <p className="mt-6 text-xs font-semibold uppercase tracking-luxury text-brand-gold">
             {overline}
           </p>
-          <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-white sm:text-3xl">
             {heading}
           </h2>
           <p className="mt-4 text-white/75">{body}</p>

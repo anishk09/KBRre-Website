@@ -30,7 +30,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
       <div className="mt-12 grid gap-12 lg:grid-cols-5">
         <div className="space-y-6 lg:col-span-2">
           <div className="card-premium p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-luxury text-brand-gold">
+            <p className="text-xs font-semibold uppercase tracking-luxury text-brand-gold-ink">
               Direct Contact
             </p>
 
@@ -40,7 +40,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 fill="none"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold"
+                className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-ink"
                 aria-hidden="true"
               >
                 <path
@@ -67,7 +67,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                 fill="none"
                 strokeWidth={1.5}
                 stroke="currentColor"
-                className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold"
+                className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold-ink"
                 aria-hidden="true"
               >
                 <path
@@ -92,10 +92,10 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         </div>
 
         <div id="contact-form" className="scroll-mt-28 lg:col-span-3">
-          <p className="text-xs font-semibold uppercase tracking-luxury text-brand-gold">
+          <p className="text-xs font-semibold uppercase tracking-luxury text-brand-gold-ink">
             Inquiry Form
           </p>
-          <h2 className="mt-3 font-sans text-2xl font-semibold tracking-tight text-brand-blue-dark">
+          <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
             {propertyTitle ? 'Request Property Details' : 'Send an Inquiry'}
           </h2>
           {propertyTitle && (
