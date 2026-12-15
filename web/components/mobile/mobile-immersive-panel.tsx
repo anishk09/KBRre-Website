@@ -139,10 +139,6 @@ type MobileSectionIntroPanelProps = {
   title: string;
   count?: number;
   description?: string;
-  /** A representative portfolio photo (e.g. the section's first/featured
-   * listing) to use as a backdrop instead of the plain texture. Optional:
-   * omit for a sub-divider where no single photo represents the group. */
-  imageUrl?: string;
 };
 
 export function MobileSectionIntroPanel({
@@ -150,24 +146,19 @@ export function MobileSectionIntroPanel({
   title,
   count,
   description,
-  imageUrl,
 }: MobileSectionIntroPanelProps) {
   return (
     <section className="relative flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always flex-col justify-end overflow-hidden bg-brand-blue-dark">
-      {imageUrl?.trim() && (
-        <Image
-          src={imageUrl.trim()}
-          alt=""
-          fill
-          sizes="100vw"
-          className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-          unoptimized
-        />
-      )}
       <div className="blueprint-grid absolute inset-0 opacity-[0.14]" aria-hidden="true" />
-      <div
-        className={`absolute inset-0 bg-gradient-to-b from-brand-blue-dark ${imageUrl?.trim() ? 'via-brand-blue-dark/80' : 'via-brand-blue-dark/95'} to-black/90`}
-      />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-blue-dark/60 via-brand-blue-dark/90 to-black/90" />
+      {typeof count === 'number' && count > 0 && (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 select-none pt-20 text-center font-serif text-[48vw] font-bold leading-none text-brand-gold/30"
+        >
+          {count}
+        </p>
+      )}
       <div className="relative z-10 w-full max-w-full px-6 pb-44">
         <div className="divider-gold" />
         <p className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-brand-gold">

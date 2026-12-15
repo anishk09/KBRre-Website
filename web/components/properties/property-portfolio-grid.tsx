@@ -119,7 +119,6 @@ function MobilePropertySnapPanels({
         overline={overline}
         title={title}
         count={sorted.length}
-        imageUrl={sorted[0]?.imageUrl}
       />
       {sorted.map((property, index) => (
         <MobileImmersivePanel
@@ -163,7 +162,7 @@ export function MobilePortfolioSnapRail({ listings, properties }: PropertyPortfo
         overline="Portfolio"
         title="Properties"
         description={PROPERTIES_PAGE_INTRO}
-        imageUrl={sortByPropertyValue(commercial)[0]?.imageUrl}
+        count={commercial.length + residential.length}
       />
       <MobilePropertySnapPanels
         overline="Portfolio"
@@ -551,7 +550,6 @@ export function MobilePipelineSnapRail({ projects }: { projects?: Property[] }) 
         overline="Future Developments"
         title="Development Pipeline"
         count={safeProjects.length}
-        imageUrl={safeProjects[0]?.imageUrl}
       />
       {safeProjects.map((property, index) => (
         <section
