@@ -33,7 +33,7 @@ export default async function AboutPage() {
           <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark md:text-3xl">
             Built on Integrity
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-brand-dark/80 md:text-lg md:leading-8">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-brand-dark/80 md:text-lg md:leading-8">
             {OUR_STORY}
           </p>
         </article>
