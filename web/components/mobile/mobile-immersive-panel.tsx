@@ -1,8 +1,7 @@
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
-import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import type { Property } from '@/types/property';
 
 export type ImmersiveMetric = {
@@ -60,22 +59,16 @@ export function MobileImmersivePanel({
 
   return (
     <section className="relative h-full w-full max-w-full shrink-0 snap-start snap-always overflow-hidden">
-      {imageUrl?.trim() ? (
-        <>
-          <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
-          <Image
-            src={imageUrl.trim()}
-            alt={imageAlt}
-            fill
-            priority={priority}
-            sizes="100vw"
-            className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-            unoptimized
-          />
-        </>
-      ) : (
-        <PropertyImageFallback type={overline} className="absolute inset-0 z-0" />
-      )}
+      {/* Bottom padding lifts the fallback icon clear of the text below it. */}
+      <PropertyPhoto
+        src={imageUrl}
+        alt={imageAlt}
+        type={overline}
+        sizes="100vw"
+        priority={priority}
+        scrim={false}
+        fallbackClassName="pb-[55vh]"
+      />
 
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-brand-blue-dark/85 via-brand-blue-dark/45 to-black/80" />
       <div
@@ -89,18 +82,22 @@ export function MobileImmersivePanel({
             {overline}
           </p>
         )}
-        <h2 className="mt-2 max-w-full break-words font-serif text-3xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+        <h2
+          className={`mt-2 line-clamp-5 max-w-full break-words pb-1 font-serif font-bold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)] ${
+            title.length > 40 ? 'text-2xl' : 'text-3xl'
+          }`}
+        >
           {title}
         </h2>
 
         {description && (
-          <p className="mt-3 max-w-full text-sm leading-relaxed text-white/80 line-clamp-3 md:line-clamp-none">
+          <p className="mt-2 max-w-full text-sm leading-relaxed text-white/80 line-clamp-3 md:line-clamp-none">
             {description}
           </p>
         )}
 
         {metrics.length > 0 && (
-          <dl className="mt-5 flex min-w-0 max-w-full flex-wrap gap-2">
+          <dl className="mt-5 flex min-w-0 max-w-full flex-wrap gap-2 [@media(max-height:600px)]:hidden">
             {metrics.map(({ label, value }) => (
               <div
                 key={label}
@@ -109,7 +106,7 @@ export function MobileImmersivePanel({
                 <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
                   {label}
                 </dt>
-                <dd className="mt-0.5 max-w-full truncate font-sans text-sm font-semibold tabular-nums text-white">
+                <dd className="mt-0.5 max-w-full break-words font-sans text-sm font-semibold tabular-nums text-white">
                   {value}
                 </dd>
               </div>

@@ -1,8 +1,8 @@
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { MobileCtaBar } from '@/components/layout/mobile-cta-bar';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import { fetchListingById } from '@/lib/fetch-listings';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
 
@@ -36,25 +36,18 @@ export default async function PropertyDetailPage({
     <article className="mx-auto max-w-4xl px-4 py-16 pb-40 sm:px-6 md:py-24 md:pb-24 lg:px-8">
       {property.imageUrl && (
         <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-none border border-brand-dark/[0.06]">
-          <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
-          <Image
+          <PropertyPhoto
             src={property.imageUrl}
             alt={property.title}
-            fill
-            className="object-cover"
+            type={property.type}
             sizes="(max-width: 896px) 100vw, 896px"
             priority
-            unoptimized
-          />
-          <div
-            className="image-scrim"
-            aria-hidden="true"
           />
         </div>
       )}
 
-      <p className="heading-overline">{property.type}</p>
-      <h1 className="heading-display mt-3">{property.title}</h1>
+      {property.type && <p className="heading-overline">{property.type}</p>}
+      <h1 className="heading-display mt-3 break-words">{property.title}</h1>
       {address && <p className="mt-4 text-brand-dark/70">{address}</p>}
 
       {metrics.length > 0 && (
@@ -64,7 +57,7 @@ export default async function PropertyDetailPage({
               key={label}
               className="rounded-none border border-brand-blue/10 bg-white/70 px-3 py-2.5 md:rounded-none md:border-0 md:bg-transparent md:p-0"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-luxury text-brand-gold md:hidden">
+              <p className="text-[11px] font-semibold uppercase tracking-luxury text-brand-gold-ink md:hidden">
                 {label}
               </p>
               <p className="mt-0.5 font-medium tabular-nums text-brand-dark md:mt-0 md:font-normal">

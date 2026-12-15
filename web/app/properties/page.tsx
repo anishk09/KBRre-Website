@@ -22,6 +22,8 @@ type PropertiesPageContentProps = {
 };
 
 function PropertiesPageContent({ listings }: PropertiesPageContentProps) {
+  const holdingsCount = listings.commercial.length + listings.residential.length;
+
   return (
     <InteriorPageShell>
       {/* Mobile: full-viewport snap rail */}
@@ -35,10 +37,12 @@ function PropertiesPageContent({ listings }: PropertiesPageContentProps) {
         <p className="heading-overline mt-6">Portfolio</p>
         <h1 className="heading-display mt-3">Properties</h1>
       <p className="mt-4 max-w-2xl text-brand-dark/70">{PROPERTIES_PAGE_INTRO}</p>
-      <p className="mt-4 text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-gold-ink">
-        {listings.commercial.length + listings.residential.length} Active Holdings
-        {listings.pipeline.length > 0 && ` · ${listings.pipeline.length} In Pipeline`}
-      </p>
+        {holdingsCount > 0 && (
+          <p className="mt-4 text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-gold-ink">
+            {holdingsCount} Active Holdings
+            {listings.pipeline.length > 0 && ` · ${listings.pipeline.length} In Pipeline`}
+          </p>
+        )}
 
         <PropertyPortfolioGrid listings={listings} />
       </section>

@@ -9,7 +9,7 @@ export function Logo({ variant = 'dark', className = '' }: LogoProps) {
   const subInk = variant === 'light' ? 'text-white/65' : 'text-brand-dark/50';
 
   return (
-    <div className={`flex items-center gap-3.5 ${className}`}>
+    <div className={`flex items-center gap-3 min-[375px]:gap-3.5 ${className}`}>
       {/* Fixed-contrast monogram seal — owns its own obsidian background and a bronze
           hairline ring, so it reads as a deliberate mark and never washes out regardless
           of what surface the navbar is sitting on. */}
@@ -22,7 +22,7 @@ export function Logo({ variant = 'dark', className = '' }: LogoProps) {
 
       <div className="flex flex-col leading-none">
         <span
-          className={`text-base font-bold uppercase tracking-[0.16em] sm:text-lg md:text-xl ${wordmarkInk}`}
+          className={`whitespace-nowrap text-sm font-bold uppercase tracking-[0.06em] min-[375px]:text-base min-[375px]:tracking-[0.16em] sm:text-lg sm:tracking-[0.16em] md:text-xl ${wordmarkInk}`}
         >
           Real Estate Group
         </span>

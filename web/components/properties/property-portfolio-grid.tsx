@@ -1,6 +1,5 @@
 'use client';
 
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -16,7 +15,7 @@ import {
 } from '@/components/properties/catalog-filters';
 import { DealRoomDrawer } from '@/components/properties/deal-room-drawer';
 import { PropertyCard } from '@/components/properties/property-card';
-import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import { PROPERTIES_PAGE_INTRO } from '@/data/hero-copy';
 import type { Property, PropertyPortfolios } from '@/types/property';
 
@@ -224,7 +223,6 @@ function buildResidentialLedgerMetrics(property: Property): ResidentialMetric[] 
 
 function ResidentialLedgerItem({ property, index }: { property: Property; index: number }) {
   const title = property.title?.trim() || 'Untitled Property';
-  const imageUrl = property.imageUrl?.trim() ?? '';
   const overline = [
     `${String(index + 1).padStart(2, '0')}`,
     property.type,
@@ -241,26 +239,17 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
       aria-label={`View listing for ${title}`}
     >
       <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-none bg-neutral-100 md:h-36 md:w-56">
-        {imageUrl ? (
-          <>
-            <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
-            <Image
-              src={imageUrl}
-              alt={title}
-              fill
-              className="object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]"
-              sizes="(max-width: 768px) 100vw, 224px"
-              unoptimized
-            />
-          </>
-        ) : (
-          <PropertyImageFallback type={property.type} />
-        )}
-        <div className="image-scrim" aria-hidden="true" />
+        <PropertyPhoto
+          src={property.imageUrl}
+          alt={title}
+          type={property.type}
+          className="object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 224px"
+        />
       </div>
 
       <div className="min-w-0 flex-grow">
-        <h3 className="font-serif text-xl font-bold tracking-tight text-brand-blue-dark md:text-2xl">
+        <h3 className="break-words font-serif text-xl font-bold tracking-tight text-brand-blue-dark md:text-2xl">
           {title}
         </h3>
         {overline && (
@@ -272,10 +261,10 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
 
       <div className="flex w-full shrink-0 flex-col md:w-auto md:items-end">
         {metrics.length > 0 && (
-          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 md:text-right">
+          <div className="flex w-full flex-wrap gap-x-6 gap-y-3 md:justify-end md:text-right">
             {metrics.map(({ label, value }) => (
               <div key={label}>
-                <p className="text-[11px] font-semibold uppercase text-brand-gold">{label}</p>
+                <p className="text-[11px] font-semibold uppercase text-brand-gold-ink">{label}</p>
                 <p className="mt-0.5 font-sans text-sm font-medium tabular-nums text-brand-dark">
                   {value}
                 </p>
@@ -283,7 +272,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
             ))}
           </div>
         )}
-        <span className="mt-4 text-sm font-semibold text-brand-blue-dark transition-colors group-hover:text-brand-gold md:mt-3">
+        <span className="mt-4 text-sm font-semibold text-brand-blue-dark transition-colors group-hover:text-brand-gold-ink md:mt-3">
           View Asset &rarr;
         </span>
       </div>
@@ -373,27 +362,18 @@ function ResidentialPortfolioSection({
 }
 
 function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
-  const imageSrc = project.imageUrl?.trim();
   const location = [project.city, project.state].filter(Boolean).join(', ');
 
   return (
     <div className="grid w-full grid-cols-1 gap-8 rounded-none border border-white/10 bg-brand-dark p-6 text-white md:p-8 lg:grid-cols-12">
       <div className="relative h-64 w-full overflow-hidden rounded-none border border-white/5 bg-brand-dark sm:h-96 lg:col-span-7">
-        {imageSrc ? (
-          <>
-            <Image
-              src={imageSrc}
-              alt={project.title}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              unoptimized
-            />
-            <div className="image-scrim" aria-hidden="true" />
-          </>
-        ) : (
-          <PropertyImageFallback type={project.type} />
-        )}
+        <PropertyPhoto
+          src={project.imageUrl}
+          alt={project.title}
+          type={project.type}
+          className="object-contain"
+          sizes="(max-width: 1024px) 100vw, 58vw"
+        />
       </div>
 
       <div className="flex flex-col justify-between lg:col-span-5">
@@ -401,7 +381,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
           <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
             FUTURE LOTS (FOR BUILDING ENVELOPE)
           </span>
-          <h3 className="mb-4 mt-2 font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
+          <h3 className="mb-4 mt-2 break-words font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
             {project.title}
           </h3>
           {project.description && (

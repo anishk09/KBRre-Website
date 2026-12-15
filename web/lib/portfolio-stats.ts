@@ -58,6 +58,9 @@ export function buildPortfolioMetrics(portfolios: PropertyPortfolios): Portfolio
     new Set(properties.map((property) => property.type?.trim()).filter(Boolean)),
   ).slice(0, 4);
 
+  // No listings means the Sheet is empty or unreachable; show nothing rather than "0 holdings".
+  if (properties.length === 0) return [];
+
   const metrics: PortfolioMetric[] = [
     { value: `${commercial.length + residential.length}`, label: 'Portfolio Holdings' },
   ];

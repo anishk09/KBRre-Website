@@ -51,7 +51,7 @@ function FilterGroup({
               className={`border-b-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${
                 isActive
                   ? 'border-brand-gold text-brand-blue-dark'
-                  : 'border-transparent text-brand-dark/50 hover:text-brand-blue-dark'
+                  : 'border-transparent text-brand-dark/70 hover:text-brand-blue-dark'
               }`}
             >
               {option === ALL ? `All ${label}` : option}
@@ -94,7 +94,7 @@ export function CatalogFilters({
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue-dark transition-colors duration-200 hover:text-brand-gold"
+        className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue-dark transition-colors duration-200 hover:text-brand-gold-ink"
       >
         <ChevronIcon open={open} />
         Markets &amp; Assets

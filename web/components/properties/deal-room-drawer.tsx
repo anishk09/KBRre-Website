@@ -1,11 +1,10 @@
 'use client';
 
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
 import { useScrollLock } from '@/lib/use-scroll-lock';
 import type { Property } from '@/types/property';
@@ -102,7 +101,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
           type="button"
           onClick={onClose}
           aria-label="Close quick view"
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-none border border-brand-dark/10 bg-white text-brand-blue-dark transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-none border border-brand-dark/10 bg-white text-brand-blue-dark transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold-ink"
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -112,29 +111,20 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
         {shown && (
           <>
             <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-brand-dark">
-              {shown.imageUrl ? (
-                <>
-                  <Image
-                    key={shown.id}
-                    src={shown.imageUrl}
-                    alt={shown.title}
-                    fill
-                    className="object-cover"
-                    sizes="448px"
-                    unoptimized
-                  />
-                  <div className="image-scrim" aria-hidden="true" />
-                </>
-              ) : (
-                <PropertyImageFallback type={shown.type} />
-              )}
+              <PropertyPhoto
+                key={shown.id}
+                src={shown.imageUrl}
+                alt={shown.title}
+                type={shown.type}
+                sizes="448px"
+              />
             </div>
 
             <div className="flex flex-1 flex-col p-6 sm:p-8">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
                 {shown.type || 'Asset'}
               </p>
-              <h3 className="mt-2 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
+              <h3 className="mt-2 break-words font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
                 {shown.title}
               </h3>
               <p className="mt-2 text-sm text-brand-dark/60">
@@ -162,7 +152,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
                 </Link>
                 <Link
                   href={`/properties/${shown.id}`}
-                  className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold"
+                  className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold-ink"
                 >
                   See Full Details
                 </Link>

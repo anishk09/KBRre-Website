@@ -1,4 +1,4 @@
-import Image from '@/components/ui/safe-image';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import Link from 'next/link';
 
 import type { Property } from '@/types/property';
@@ -33,15 +33,13 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
               className={`group block ${index % 2 === 1 ? 'lg:mt-24' : ''}`}
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-brand-dark">
-                <Image
+                <PropertyPhoto
                   src={property.imageUrl}
                   alt={property.title}
-                  fill
+                  type={property.type}
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover saturate-[0.75] transition-[transform,filter] duration-300 ease-out-strong group-hover:scale-[1.03] group-hover:saturate-100 group-focus-visible:saturate-100"
-                  unoptimized
                 />
-                <div className="image-scrim" />
 
                 <p className="absolute left-6 top-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
                   {String(index + 1).padStart(2, '0')}
@@ -60,10 +58,10 @@ export function CollectionSection({ properties }: { properties: Property[] }) {
               </div>
 
               <div className="mt-5">
-                <h3 className="font-serif text-xl font-medium tracking-tight text-brand-blue-dark">
+                <h3 className="break-words font-serif text-xl font-medium tracking-tight text-brand-blue-dark">
                   {property.title}
                 </h3>
-                <p className="mt-1 text-xs uppercase tracking-wider text-brand-dark/50">
+                <p className="mt-1 text-xs uppercase tracking-wider text-brand-dark/70">
                   {[property.city, property.state].filter(Boolean).join(', ')}
                 </p>
               </div>
