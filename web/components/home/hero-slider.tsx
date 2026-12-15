@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -10,7 +10,7 @@ import type { Property } from '@/types/property';
 
 import { HeroIndexBar } from './hero-index-bar';
 
-const PLACEHOLDER_IMAGE = '/KBR1.png';
+const PLACEHOLDER_IMAGE = '/images/brand-placeholder.svg';
 const ROTATION_MS = 5000;
 const DESKTOP_HERO_MIN_HEIGHT = 'min-h-[calc(100dvh-6rem)]';
 
