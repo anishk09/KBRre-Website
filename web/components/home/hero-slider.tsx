@@ -2,7 +2,7 @@
 
 import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { HERO_HEADLINE, HERO_SUBHEADLINE } from '@/data/hero-copy';
 import { siteConfig } from '@/data/site-config';
@@ -149,20 +149,28 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
     setCurrentSlideIndex(0);
   }, [slideDeck]);
 
-  // A fresh timeout on every index change means both auto-advance AND a manual
-  // hover/click selection (via setCurrentSlideIndex from the index bar) restart
-  // the same rotation clock, so a deliberate selection never gets immediately
-  // overridden by the next auto-tick.
+  // Every index change, automatic or manual, starts a full rotation, so a deliberate
+  // selection is never immediately overridden. Pausing keeps the time left, which keeps
+  // the timer in step with the progress bar when it resumes.
+  const remainingMs = useRef(ROTATION_MS);
+  useEffect(() => {
+    remainingMs.current = ROTATION_MS;
+  }, [currentSlideIndex]);
+
   useEffect(() => {
     if (slideDeck.length <= 1 || !isPlaying) {
       return;
     }
 
+    const startedAt = performance.now();
     const timer = setTimeout(() => {
       setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % slideDeck.length);
-    }, ROTATION_MS);
+    }, remainingMs.current);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      remainingMs.current = Math.max(0, remainingMs.current - (performance.now() - startedAt));
+    };
   }, [currentSlideIndex, slideDeck.length, isPlaying]);
 
   const activeIndex = currentSlideIndex % slideDeck.length;

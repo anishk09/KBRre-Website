@@ -2,7 +2,7 @@
 
 import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import {
   buildPropertyMetrics,
@@ -617,6 +617,7 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
   const [selectedMarket, setSelectedMarket] = useState(CATALOG_FILTER_ALL);
   const [selectedAssetClass, setSelectedAssetClass] = useState(CATALOG_FILTER_ALL);
   const [quickViewProperty, setQuickViewProperty] = useState<Property | null>(null);
+  const closeQuickView = useCallback(() => setQuickViewProperty(null), []);
 
   const filterableProperties = useMemo(
     () => [...commercialList, ...residentialList],
@@ -681,7 +682,7 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
       />
       <DevelopmentPipelineSection projects={pipelineList} />
 
-      <DealRoomDrawer property={quickViewProperty} onClose={() => setQuickViewProperty(null)} />
+      <DealRoomDrawer property={quickViewProperty} onClose={closeQuickView} />
     </div>
   );
 }

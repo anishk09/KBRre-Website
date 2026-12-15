@@ -105,7 +105,9 @@ export function CatalogFilters({
           open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
         }`}
       >
-        <div className="overflow-hidden">
+        <div
+          className={`overflow-hidden transition-[visibility] duration-200 ${open ? 'visible' : 'invisible'}`}
+        >
           <div className="flex flex-col gap-6 pt-5 sm:flex-row sm:flex-wrap sm:gap-10">
             <FilterGroup
               label="Markets"

@@ -176,7 +176,7 @@ export function HeroIndexBar({
               >
                 {isActive && (
                   <span
-                    key={`${activeIndex}-${isPlaying}`}
+                    key={activeIndex}
                     aria-hidden="true"
                     className="absolute inset-x-0 top-0 h-[2px] origin-left bg-brand-gold [animation:hero-index-progress_linear_forwards]"
                     style={{

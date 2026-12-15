@@ -2,7 +2,7 @@
 
 import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
@@ -19,6 +19,13 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
   const isOpen = Boolean(property);
   const [mounted, setMounted] = useState(false);
 
+  // The last property stays rendered while the drawer slides out, so it never closes empty.
+  const [shown, setShown] = useState(property);
+  if (property && property !== shown) setShown(property);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => setMounted(true), []);
   useScrollLock(isOpen);
 
@@ -27,20 +34,38 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      if (event.key !== 'Tab') return;
+
+      const focusable = panelRef.current?.querySelectorAll<HTMLElement>('a[href], button');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey ? active === first : active === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (!panelRef.current?.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
+    const trigger = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus({ preventScroll: true });
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      trigger?.focus({ preventScroll: true });
     };
   }, [isOpen, onClose]);
 
-  const metrics = property
+  const metrics = shown
     ? [
-        property.sqFt > 0
-          ? { label: 'Building Size', value: `${property.sqFt.toLocaleString()} sq ft` }
+        shown.sqFt > 0
+          ? { label: 'Building Size', value: `${shown.sqFt.toLocaleString()} sq ft` }
           : null,
-        property.status ? { label: 'Status', value: property.status } : null,
+        shown.status ? { label: 'Status', value: shown.status } : null,
       ].filter((metric): metric is { label: string; value: string } => metric !== null)
     : [];
 
@@ -51,7 +76,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
     <div
       aria-hidden={!isOpen}
       className={`fixed inset-0 z-50 transition-[visibility] ${
-        isOpen ? 'visible duration-300' : 'pointer-events-none invisible duration-200'
+        isOpen ? 'visible duration-0' : 'pointer-events-none invisible duration-200'
       }`}
     >
       {/* Backdrop */}
@@ -64,14 +89,16 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
 
       {/* Panel */}
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={property ? `Quick view of ${property.title}` : 'Quick view'}
+        aria-label={shown ? `Quick view of ${shown.title}` : 'Quick view'}
         className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain border-l border-brand-dark/10 bg-white shadow-2xl transition-transform ease-drawer ${
           isOpen ? 'translate-x-0 duration-300' : 'translate-x-full duration-200'
         }`}
       >
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close quick view"
@@ -82,14 +109,15 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
           </svg>
         </button>
 
-        {property && (
+        {shown && (
           <>
             <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-brand-dark">
-              {property.imageUrl ? (
+              {shown.imageUrl ? (
                 <>
                   <Image
-                    src={property.imageUrl}
-                    alt={property.title}
+                    key={shown.id}
+                    src={shown.imageUrl}
+                    alt={shown.title}
                     fill
                     className="object-cover"
                     sizes="448px"
@@ -98,19 +126,19 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
                   <div className="image-scrim" aria-hidden="true" />
                 </>
               ) : (
-                <PropertyImageFallback type={property.type} />
+                <PropertyImageFallback type={shown.type} />
               )}
             </div>
 
             <div className="flex flex-1 flex-col p-6 sm:p-8">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
-                {property.type || 'Asset'}
+                {shown.type || 'Asset'}
               </p>
               <h3 className="mt-2 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
-                {property.title}
+                {shown.title}
               </h3>
               <p className="mt-2 text-sm text-brand-dark/60">
-                {[property.street, property.city, property.state].filter(Boolean).join(', ')}
+                {[shown.street, shown.city, shown.state].filter(Boolean).join(', ')}
               </p>
 
               {metrics.length > 0 && (
@@ -129,11 +157,11 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
               )}
 
               <div className="mt-auto flex flex-col gap-3 pt-8">
-                <Link href={buildPropertyInquiryUrl(property)} className="btn-primary w-full text-center">
+                <Link href={buildPropertyInquiryUrl(shown)} className="btn-primary w-full text-center">
                   Inquire About This Asset
                 </Link>
                 <Link
-                  href={`/properties/${property.id}`}
+                  href={`/properties/${shown.id}`}
                   className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold"
                 >
                   See Full Details
