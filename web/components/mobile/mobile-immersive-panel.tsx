@@ -164,7 +164,8 @@ export function MobileSectionIntroPanel({
         <p className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
           {overline}
         </p>
-        <h2 className="mt-3 max-w-full break-words font-serif text-4xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+        {/* Narrow enough that two-word titles wrap the same way before and after the serif loads. */}
+        <h2 className="mt-3 max-w-[18rem] break-words font-serif text-4xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
           {title}
         </h2>
         {description && (
