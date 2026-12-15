@@ -9,7 +9,7 @@ import { buildPortfolioStats } from '@/lib/portfolio-stats';
 export const dynamic = 'force-dynamic';
 
 const OUR_STORY =
-  'KBR Reality Group was founded in 2018 in Metuchen, New Jersey, starting with a small residential portfolio managed directly by hand, not through a property management company. That early work, renovating and operating properties ourselves, is still how we invest today: we hold for cash flow and appreciation, not a quick exit. Growth has come from reinvesting operating profit back into the portfolio rather than raising outside capital, which has kept the firm selective about what it acquires. We have since expanded into commercial retail and pad-site development across Northwest Arkansas, Oklahoma, and New Jersey, but the underlying approach is unchanged: we operate what we own.';
+  'KBR Real Estate Group was founded in 2018 in Metuchen, New Jersey, starting with a small residential portfolio managed directly by hand, not through a property management company. That early work, renovating and operating properties ourselves, is still how we invest today: we hold for cash flow and appreciation, not a quick exit. Growth has come from reinvesting operating profit back into the portfolio rather than raising outside capital, which has kept the firm selective about what it acquires. We have since expanded into commercial retail and pad-site development across Northwest Arkansas, Oklahoma, and New Jersey, but the underlying approach is unchanged: we operate what we own.';
 
 export default async function AboutPage() {
   let stats: ReturnType<typeof buildPortfolioStats> = [];
@@ -26,7 +26,7 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6 md:pt-24 lg:px-8">
         <div className="divider-gold" />
         <p className="heading-overline mt-6">About</p>
-        <h1 className="heading-display mt-3">KBR Reality Group</h1>
+        <h1 className="heading-display mt-3">KBR Real Estate Group</h1>
 
         <article className="mt-16 md:mt-20 lg:max-w-4xl">
           <p className="heading-overline">Our Story</p>

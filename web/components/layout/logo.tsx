@@ -24,7 +24,7 @@ export function Logo({ variant = 'dark', className = '' }: LogoProps) {
         <span
           className={`text-base font-bold uppercase tracking-[0.16em] sm:text-lg md:text-xl ${wordmarkInk}`}
         >
-          Reality Group
+          Real Estate Group
         </span>
         <span className={`mt-2 text-[11px] font-semibold uppercase tracking-[0.34em] sm:text-[11px] ${subInk}`}>
           Est. 2018
