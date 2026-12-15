@@ -148,7 +148,7 @@ export function MobilePortfolioSnapRail({ listings, properties }: PropertyPortfo
 
   if (!hasAnyListings) {
     return (
-      <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
+      <section className="flex h-full w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
         <p className="text-center font-sans text-sm text-white/70">
           No properties available in the current portfolio.
         </p>
@@ -317,7 +317,7 @@ function MobileResidentialLedgerPanel({ properties }: { properties: Property[] }
   }
 
   return (
-    <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always flex-col overflow-hidden md:hidden">
+    <section className="flex h-full w-full max-w-full shrink-0 snap-start snap-always flex-col overflow-hidden md:hidden">
       <div className="shrink-0 border-b border-brand-dark/10 px-6 pb-6 pt-8">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold-ink">
           Portfolio
@@ -330,7 +330,7 @@ function MobileResidentialLedgerPanel({ properties }: { properties: Property[] }
         </p>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-6 pb-20">
         <ResidentialLedgerList properties={sorted} />
       </div>
     </section>
@@ -473,7 +473,7 @@ function MobileDevelopmentPipelinePanel({ projects }: { projects: Property[] }) 
   return (
     <section
       data-pipeline-anchor
-      className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always scroll-mt-24 flex-col overflow-hidden bg-brand-blue-dark md:hidden"
+      className="flex h-full w-full max-w-full shrink-0 snap-start snap-always scroll-mt-24 flex-col overflow-hidden bg-brand-blue-dark md:hidden"
     >
       <div className="shrink-0 border-b border-white/10 px-6 pb-6 pt-8">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
@@ -487,7 +487,7 @@ function MobileDevelopmentPipelinePanel({ projects }: { projects: Property[] }) 
         </p>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-8 pt-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-6">
         <div className="flex w-full flex-col gap-6">
           {projects.map((project) => (
             <DevelopmentPipelineProjectCard key={project.id} project={project} />
@@ -536,7 +536,7 @@ export function MobilePipelineSnapRail({ projects }: { projects?: Property[] }) 
 
   if (safeProjects.length === 0) {
     return (
-      <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
+      <section className="flex h-full w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
         <p className="text-center font-sans text-sm text-white/70">
           No development pipeline projects available yet.
         </p>
@@ -554,9 +554,9 @@ export function MobilePipelineSnapRail({ projects }: { projects?: Property[] }) 
       {safeProjects.map((property, index) => (
         <section
           key={property.id}
-          className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always items-center overflow-x-hidden px-6 py-10 md:hidden"
+          className="flex h-full w-full max-w-full shrink-0 snap-start snap-always overflow-x-hidden px-6 pb-28 pt-6 md:hidden"
         >
-          <div className="w-full">
+          <div className="my-auto w-full">
             <PropertyCard property={property} locationFields="full-address" index={index} />
           </div>
         </section>

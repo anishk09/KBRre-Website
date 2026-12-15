@@ -12,10 +12,13 @@
   html {
     scroll-behavior: smooth;
     @apply w-full max-w-full overflow-x-hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
+  /* clip, not hidden: hidden makes body a scroll container and breaks the sticky header. */
   body {
-    @apply w-full max-w-full text-brand-dark font-sans antialiased overflow-x-hidden;
+    @apply w-full max-w-full text-brand-dark font-sans antialiased overflow-x-clip;
     font-feature-settings: 'kern' 1, 'liga' 1;
   }
 
@@ -52,6 +55,23 @@
   @media (hover: hover) and (pointer: fine) {
     a:hover {
       @apply text-brand-gold;
+    }
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  @media (pointer: coarse) {
+    a:active,
+    button:active {
+      opacity: 0.75;
     }
   }
 
@@ -261,7 +281,7 @@
     text-wrap: balance;
   }
 
-  /* Horizontal swipe rails for mobile property cards */
+  /* Swipe rails without a visible scrollbar */
   .snap-carousel {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;

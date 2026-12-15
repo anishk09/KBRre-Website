@@ -2,10 +2,12 @@
 
 import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
+import { useScrollLock } from '@/lib/use-scroll-lock';
 import type { Property } from '@/types/property';
 
 type DealRoomDrawerProps = {
@@ -15,6 +17,10 @@ type DealRoomDrawerProps = {
 
 export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
   const isOpen = Boolean(property);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+  useScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -23,10 +29,8 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
       if (event.key === 'Escape') onClose();
     };
 
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -40,7 +44,10 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
       ].filter((metric): metric is { label: string; value: string } => metric !== null)
     : [];
 
-  return (
+  if (!mounted) return null;
+
+  // Portaled so the drawer sits above the sticky header instead of beneath it.
+  return createPortal(
     <div
       aria-hidden={!isOpen}
       className={`fixed inset-0 z-50 transition-[visibility] ${
@@ -60,7 +67,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-label={property ? `Quick view of ${property.title}` : 'Quick view'}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto border-l border-brand-dark/10 bg-white shadow-2xl transition-transform ease-drawer ${
+        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain border-l border-brand-dark/10 bg-white shadow-2xl transition-transform ease-drawer ${
           isOpen ? 'translate-x-0 duration-300' : 'translate-x-full duration-200'
         }`}
       >
@@ -136,6 +143,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

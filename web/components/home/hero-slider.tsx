@@ -49,7 +49,7 @@ export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
       : PLACEHOLDER_IMAGE;
 
   return (
-    <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
+    <section className="relative h-full w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
       <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={flagshipImage}

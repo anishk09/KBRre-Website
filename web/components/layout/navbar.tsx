@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 import { siteConfig } from '@/data/site-config';
 import type { SiteLink } from '@/data/site-config';
+import { useScrollLock } from '@/lib/use-scroll-lock';
 import { cn } from '@/lib/utils';
 
 import { Logo } from './logo';
@@ -41,17 +42,7 @@ export function Navbar() {
 
   const closeMobileMenu = () => setMobileOpen(false);
 
-  // Lock body scroll while the full-screen mobile overlay is open.
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
+  useScrollLock(mobileOpen);
 
   // Force-close the overlay if the viewport grows past the desktop breakpoint,
   // so a stale open state can never leak over desktop content.
@@ -170,7 +161,7 @@ export function Navbar() {
         id="mobile-nav"
         aria-label="Mobile navigation"
         className={cn(
-          'fixed inset-0 z-50 flex h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-brand-dark p-6 transition-[opacity,visibility] duration-200 md:hidden',
+          'fixed inset-0 z-50 flex w-full max-w-full flex-col justify-between overflow-y-auto overflow-x-hidden overscroll-contain bg-brand-dark p-6 transition-[opacity,visibility] duration-200 md:hidden',
           mobileOpen
             ? 'visible pointer-events-auto opacity-100'
             : 'invisible pointer-events-none opacity-0'
