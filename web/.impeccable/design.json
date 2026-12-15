@@ -20,7 +20,8 @@
       "display": { "displayName": "Display (Playfair Display)", "purpose": "Hero headline and occasional editorial pull-quotes only; never the default heading font." },
       "title": { "displayName": "Title (Plus Jakarta Sans)", "purpose": "Default h2/h3 and most headings." },
       "body": { "displayName": "Body (Plus Jakarta Sans)", "purpose": "Paragraph text." },
-      "label": { "displayName": "Label (Plus Jakarta Sans, uppercase)", "purpose": "Overlines, chip labels, and all button text; signature uppercase + luxury tracking treatment." }
+      "label": { "displayName": "Label (Plus Jakarta Sans, uppercase)", "purpose": "Page-level section overlines and all button text; signature uppercase + luxury tracking treatment." },
+      "micro-label": { "displayName": "Micro-Label (Plus Jakarta Sans, uppercase, 11px)", "purpose": "Card/panel overlines, metadata-chip labels, and status pills — a tighter sibling of Label for denser contexts." }
     },
     "shadows": [
       { "name": "premium", "value": "0 1px 0 rgba(10, 10, 12, 0.04)", "purpose": "Hairline offset, not elevation; the system never uses blurred drop shadows." },

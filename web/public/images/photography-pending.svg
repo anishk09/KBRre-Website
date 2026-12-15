@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#C5A880" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#0A0A0C"/>
+  <rect width="1600" height="1000" fill="url(#blueprint-grid)"/>
+  <g transform="translate(800 440)" stroke="#C5A880" stroke-opacity="0.7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-46 48V-25a9 9 0 0 1 9-9h40a9 9 0 0 1 9 9V48M-46 48h94M18 48V-5a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9V48" />
+    <path d="M-28 -16h10M-28 -1h10M-28 14h10" />
+  </g>
+  <text x="800" y="528" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="22" fill="#FFFFFF" fill-opacity="0.5" letter-spacing="8">PHOTOGRAPHY PENDING</text>
+</svg>

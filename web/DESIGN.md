@@ -36,6 +36,11 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.08em"
+  micro-label:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    letterSpacing: "0.1em"
 rounded:
   none: "0px"
 components:
@@ -121,7 +126,8 @@ A near-monochrome obsidian-and-alabaster field with one disciplined bronze accen
 - **Display** (Playfair Display, 700, 3.75rem desktop / 1.875rem mobile, line-height 1.05, tracking -0.025em): the single hero `<h1>` on Home; set in serif specifically to break from the sans default and mark the one moment of editorial voice.
 - **Title** (Plus Jakarta Sans, 600, 2.25rem desktop / 1.5rem mobile, tracking -0.025em): the default `h2`/`h3` treatment used everywhere else, including property names in cards (though property-card titles specifically opt back into serif at a smaller size — see Components).
 - **Body** (Plus Jakarta Sans, 400, 1rem, line-height 1.625, ink at 80% opacity): default paragraph text.
-- **Label** (Plus Jakarta Sans, 600, 0.75rem, uppercase, tracking 0.08em "luxury" tracking): overlines, chip labels, and all button text. This uppercase micro-label treatment, paired with the luxury tracking, is the system's most recognizable typographic signature.
+- **Label** (Plus Jakarta Sans, 600, 0.75rem, uppercase, tracking 0.08em "luxury" tracking): page-level section overlines (`.heading-overline`) and all button text. This uppercase micro-label treatment, paired with the luxury tracking, is the system's most recognizable typographic signature.
+- **Micro-Label** (Plus Jakarta Sans, 600, 0.6875rem/11px, uppercase, tracking ~0.1em): a tighter sibling of Label used one level down — property-card and panel overlines ("01 / Retail"), metadata-chip labels (sq ft/beds/baths), and status pills. Same voice as Label, scaled down for denser contexts.
 
 ## Layout
 Mobile-first with hard viewport guards (`w-full max-w-full overflow-x-hidden` on `html` and `body`) to prevent horizontal scroll regressions. Headline sizes scale across four breakpoints (`sm`, `md`, `lg` on top of a mobile base) rather than fluid clamp(). Interior pages sit on a gently layered background (`interior-page-shell`): alabaster at the top softening through three warmer, slightly darker stops toward the bottom, with two faint radial washes (obsidian at 5% near the bottom edge, bronze at 10% toward the bottom-right) — just enough depth to avoid a flat, printer-paper field without introducing visible gradients. Home, Properties, and Developments keep a horizontal snap-scroll rail on mobile (`snap-carousel`: hidden scrollbar, native momentum) as a deliberate, native-feeling alternative to a vertical stack.

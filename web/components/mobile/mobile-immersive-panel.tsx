@@ -2,9 +2,8 @@ import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
+import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
 import type { Property } from '@/types/property';
-
-const PLACEHOLDER_IMAGE = '/images/brand-placeholder.svg';
 
 export type ImmersiveMetric = {
   label: string;
@@ -61,16 +60,22 @@ export function MobileImmersivePanel({
 
   return (
     <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden">
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
-      <Image
-        src={imageUrl?.trim() || PLACEHOLDER_IMAGE}
-        alt={imageAlt}
-        fill
-        priority={priority}
-        sizes="100vw"
-        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-        unoptimized
-      />
+      {imageUrl?.trim() ? (
+        <>
+          <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+          <Image
+            src={imageUrl.trim()}
+            alt={imageAlt}
+            fill
+            priority={priority}
+            sizes="100vw"
+            className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+            unoptimized
+          />
+        </>
+      ) : (
+        <PropertyImageFallback type={overline} className="absolute inset-0 z-0" />
+      )}
 
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-brand-blue-dark/85 via-brand-blue-dark/45 to-black/80" />
       <div
@@ -89,7 +94,7 @@ export function MobileImmersivePanel({
         </h2>
 
         {description && (
-          <p className="mt-3 max-w-full text-sm leading-relaxed text-white/80 line-clamp-4 sm:line-clamp-none">
+          <p className="mt-3 max-w-full text-sm leading-relaxed text-white/80 line-clamp-3 md:line-clamp-none">
             {description}
           </p>
         )}
@@ -144,8 +149,9 @@ export function MobileSectionIntroPanel({
 }: MobileSectionIntroPanelProps) {
   return (
     <section className="relative flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always flex-col justify-end overflow-hidden bg-brand-blue-dark">
+      <div className="blueprint-grid absolute inset-0 opacity-[0.06]" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-b from-brand-blue-dark via-brand-blue-dark/95 to-black/90" />
-      <div className="relative z-10 w-full max-w-full px-6 pb-32">
+      <div className="relative z-10 w-full max-w-full px-6 pb-44">
         <div className="divider-gold" />
         <p className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
           {overline}
@@ -154,7 +160,7 @@ export function MobileSectionIntroPanel({
           {title}
         </h2>
         {description && (
-          <p className="mt-4 max-w-full text-sm leading-relaxed text-white/80 line-clamp-4 sm:line-clamp-none">
+          <p className="mt-4 max-w-full text-sm leading-relaxed text-white/80 line-clamp-3 md:line-clamp-none">
             {description}
           </p>
         )}

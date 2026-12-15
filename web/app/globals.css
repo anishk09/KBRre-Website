@@ -254,4 +254,25 @@
   .snap-carousel::-webkit-scrollbar {
     display: none;
   }
+
+  /* Shared blueprint-grid texture: the "Photography Pending" motif reused as
+     atmospheric texture on dark panels that have no photo to show (generic
+     section dividers), so they read as deliberately textured, not empty. */
+  .blueprint-grid {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 23px,
+        rgb(197 168 128 / 0.9) 23px,
+        rgb(197 168 128 / 0.9) 24px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 23px,
+        rgb(197 168 128 / 0.9) 23px,
+        rgb(197 168 128 / 0.9) 24px
+      );
+  }
 }
