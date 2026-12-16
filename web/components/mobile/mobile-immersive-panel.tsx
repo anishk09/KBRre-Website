@@ -1,10 +1,8 @@
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import type { Property } from '@/types/property';
-
-const PLACEHOLDER_IMAGE = '/images/brand-placeholder.svg';
 
 export type ImmersiveMetric = {
   label: string;
@@ -60,16 +58,16 @@ export function MobileImmersivePanel({
   const inquiryHref = inquiryProperty ? buildPropertyInquiryUrl(inquiryProperty) : undefined;
 
   return (
-    <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden">
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
-      <Image
-        src={imageUrl?.trim() || PLACEHOLDER_IMAGE}
+    <section className="relative h-full w-full max-w-full shrink-0 snap-start snap-always overflow-hidden">
+      {/* Bottom padding lifts the fallback icon clear of the text below it. */}
+      <PropertyPhoto
+        src={imageUrl}
         alt={imageAlt}
-        fill
-        priority={priority}
+        type={overline}
         sizes="100vw"
-        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-        unoptimized
+        priority={priority}
+        scrim={false}
+        fallbackClassName="pb-[55vh]"
       />
 
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-brand-blue-dark/85 via-brand-blue-dark/45 to-black/80" />
@@ -84,18 +82,22 @@ export function MobileImmersivePanel({
             {overline}
           </p>
         )}
-        <h2 className="mt-2 max-w-full break-words font-serif text-3xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+        <h2
+          className={`mt-2 line-clamp-5 max-w-full break-words pb-1 font-serif font-bold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)] ${
+            title.length > 40 ? 'text-2xl' : 'text-3xl'
+          }`}
+        >
           {title}
         </h2>
 
         {description && (
-          <p className="mt-3 max-w-full text-sm leading-relaxed text-white/80 line-clamp-4 sm:line-clamp-none">
+          <p className="mt-2 max-w-full text-sm leading-relaxed text-white/80 line-clamp-3 md:line-clamp-none">
             {description}
           </p>
         )}
 
         {metrics.length > 0 && (
-          <dl className="mt-5 flex min-w-0 max-w-full flex-wrap gap-2">
+          <dl className="mt-5 flex min-w-0 max-w-full flex-wrap gap-2 [@media(max-height:600px)]:hidden">
             {metrics.map(({ label, value }) => (
               <div
                 key={label}
@@ -104,7 +106,7 @@ export function MobileImmersivePanel({
                 <dt className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
                   {label}
                 </dt>
-                <dd className="mt-0.5 max-w-full truncate font-sans text-sm font-semibold tabular-nums text-white">
+                <dd className="mt-0.5 max-w-full break-words font-sans text-sm font-semibold tabular-nums text-white">
                   {value}
                 </dd>
               </div>
@@ -143,18 +145,28 @@ export function MobileSectionIntroPanel({
   description,
 }: MobileSectionIntroPanelProps) {
   return (
-    <section className="relative flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always flex-col justify-end overflow-hidden bg-brand-blue-dark">
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-blue-dark via-brand-blue-dark/95 to-black/90" />
-      <div className="relative z-10 w-full max-w-full px-6 pb-32">
+    <section className="relative flex h-full w-full max-w-full shrink-0 snap-start snap-always flex-col justify-end overflow-hidden bg-brand-blue-dark">
+      <div className="blueprint-grid absolute inset-0 opacity-[0.14]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-blue-dark/60 via-brand-blue-dark/90 to-black/90" />
+      {typeof count === 'number' && count > 0 && (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 select-none pt-20 text-center font-serif text-[48vw] font-bold leading-none text-brand-gold/30"
+        >
+          {count}
+        </p>
+      )}
+      <div className="relative z-10 w-full max-w-full px-6 pb-28">
         <div className="divider-gold" />
         <p className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
           {overline}
         </p>
-        <h2 className="mt-3 max-w-full break-words font-serif text-4xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+        {/* Narrow enough that two-word titles wrap the same way before and after the serif loads. */}
+        <h2 className="mt-3 max-w-[18rem] break-words font-serif text-4xl font-bold leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
           {title}
         </h2>
         {description && (
-          <p className="mt-4 max-w-full text-sm leading-relaxed text-white/80 line-clamp-4 sm:line-clamp-none">
+          <p className="mt-4 max-w-full text-sm leading-relaxed text-white/80 line-clamp-3 md:line-clamp-none">
             {description}
           </p>
         )}

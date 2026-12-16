@@ -2,7 +2,7 @@
 
 import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { HERO_HEADLINE, HERO_SUBHEADLINE } from '@/data/hero-copy';
 import { siteConfig } from '@/data/site-config';
@@ -49,8 +49,8 @@ export function MobileHeroSection({ slides }: MobileHeroSectionProps) {
       : PLACEHOLDER_IMAGE;
 
   return (
-    <section className="relative h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+    <section className="relative h-full w-full max-w-full shrink-0 snap-start snap-always overflow-hidden md:hidden">
+      <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={flagshipImage}
         alt={flagshipSlide?.title || 'Flagship commercial property'}
@@ -149,20 +149,28 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
     setCurrentSlideIndex(0);
   }, [slideDeck]);
 
-  // A fresh timeout on every index change means both auto-advance AND a manual
-  // hover/click selection (via setCurrentSlideIndex from the index bar) restart
-  // the same rotation clock, so a deliberate selection never gets immediately
-  // overridden by the next auto-tick.
+  // Every index change, automatic or manual, starts a full rotation, so a deliberate
+  // selection is never immediately overridden. Pausing keeps the time left, which keeps
+  // the timer in step with the progress bar when it resumes.
+  const remainingMs = useRef(ROTATION_MS);
+  useEffect(() => {
+    remainingMs.current = ROTATION_MS;
+  }, [currentSlideIndex]);
+
   useEffect(() => {
     if (slideDeck.length <= 1 || !isPlaying) {
       return;
     }
 
+    const startedAt = performance.now();
     const timer = setTimeout(() => {
       setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % slideDeck.length);
-    }, ROTATION_MS);
+    }, remainingMs.current);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      remainingMs.current = Math.max(0, remainingMs.current - (performance.now() - startedAt));
+    };
   }, [currentSlideIndex, slideDeck.length, isPlaying]);
 
   const activeIndex = currentSlideIndex % slideDeck.length;
@@ -181,7 +189,7 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
       }}
       className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
     >
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+      <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       {slideDeck.map((slide, index) => {
         const isActive = index === activeIndex;
         const backgroundSrc =
@@ -191,7 +199,7 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
           <div
             key={slide.id || `slide-${index}`}
             aria-hidden={!isActive}
-            className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-[600ms] ease-in-out ${
               isActive ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -201,8 +209,10 @@ function DesktopHeroCarousel({ slideDeck }: DesktopHeroCarouselProps) {
               fill
               priority={index === 0}
               sizes="100vw"
-              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[12000ms] ease-out ${
-                isActive ? 'scale-105' : 'scale-100'
+              className={`absolute inset-0 h-full w-full object-cover transition-transform ease-linear ${
+                isActive
+                  ? 'scale-105 duration-[12000ms]'
+                  : 'scale-100 delay-[600ms] duration-0'
               }`}
               unoptimized
               fallbackSrc={PLACEHOLDER_IMAGE}
@@ -243,7 +253,7 @@ function DesktopDefaultHero() {
     <section
       className={`relative hidden w-full flex-1 flex-col overflow-hidden md:flex ${DESKTOP_HERO_MIN_HEIGHT}`}
     >
-      <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
+      <div className="absolute inset-0 bg-brand-dark-light" aria-hidden="true" />
       <Image
         src={PLACEHOLDER_IMAGE}
         alt="Commercial property entrance"

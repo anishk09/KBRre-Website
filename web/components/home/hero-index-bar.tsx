@@ -77,7 +77,7 @@ export function HeroIndexBar({
         containerRect.left +
         container.scrollLeft -
         (container.clientWidth - target.clientWidth) / 2;
-      container.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+      container.scrollTo({ left: Math.max(0, offset) });
     }
   }, [activeIndex]);
 
@@ -90,7 +90,7 @@ export function HeroIndexBar({
   const scrollByColumns = (direction: 1 | -1) => {
     const container = scrollRef.current;
     if (!container) return;
-    container.scrollBy({ left: direction * container.clientWidth * 0.8, behavior: 'smooth' });
+    container.scrollBy({ left: direction * container.clientWidth * 0.8 });
   };
 
   return (
@@ -119,7 +119,7 @@ export function HeroIndexBar({
             onClick={onTogglePlay}
             aria-pressed={userPaused}
             aria-label={userPaused ? 'Resume slideshow' : 'Pause slideshow'}
-            className="flex h-11 w-11 items-center justify-center border border-white/25 text-white/80 transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold"
+            className="flex h-11 w-11 items-center justify-center border border-white/25 text-white/80 transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold"
           >
             {userPaused ? (
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
@@ -134,7 +134,7 @@ export function HeroIndexBar({
         )}
         <Link
           href={`/properties/${activeSlide.id}`}
-          className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:text-brand-gold"
+          className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-200 hover:text-brand-gold"
         >
           View Asset →
         </Link>
@@ -149,7 +149,7 @@ export function HeroIndexBar({
             type="button"
             onClick={() => scrollByColumns(-1)}
             aria-label="Previous properties"
-            className="hidden shrink-0 items-center border-r border-white/10 px-3 text-white/50 transition-colors duration-300 hover:text-brand-gold sm:flex"
+            className="hidden shrink-0 items-center border-r border-white/10 px-3 text-white/50 transition-colors duration-200 hover:text-brand-gold sm:flex"
           >
             <ChevronIcon direction="left" />
           </button>
@@ -157,7 +157,7 @@ export function HeroIndexBar({
 
         <div
           ref={scrollRef}
-          className="snap-carousel flex flex-1 overflow-x-auto scroll-smooth"
+          className="snap-carousel flex flex-1 overflow-x-auto motion-safe:scroll-smooth"
         >
           {slideDeck.map((slide, index) => {
             const isActive = index === activeIndex;
@@ -176,9 +176,9 @@ export function HeroIndexBar({
               >
                 {isActive && (
                   <span
-                    key={`${activeIndex}-${isPlaying}`}
+                    key={activeIndex}
                     aria-hidden="true"
-                    className="absolute left-0 top-0 h-[2px] bg-brand-gold [animation:hero-index-progress_linear_forwards]"
+                    className="absolute inset-x-0 top-0 h-[2px] origin-left bg-brand-gold [animation:hero-index-progress_linear_forwards]"
                     style={{
                       animationDuration: `${rotationMs}ms`,
                       animationPlayState: isPlaying ? 'running' : 'paused',
@@ -186,7 +186,7 @@ export function HeroIndexBar({
                   />
                 )}
                 <p
-                  className={`truncate text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 sm:text-xs ${
+                  className={`truncate text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200 sm:text-xs ${
                     isActive ? 'text-brand-gold' : 'text-white/50'
                   }`}
                 >
@@ -203,7 +203,7 @@ export function HeroIndexBar({
             type="button"
             onClick={() => scrollByColumns(1)}
             aria-label="Next properties"
-            className="hidden shrink-0 items-center border-l border-white/10 px-3 text-white/50 transition-colors duration-300 hover:text-brand-gold sm:flex"
+            className="hidden shrink-0 items-center border-l border-white/10 px-3 text-white/50 transition-colors duration-200 hover:text-brand-gold sm:flex"
           >
             <ChevronIcon direction="right" />
           </button>

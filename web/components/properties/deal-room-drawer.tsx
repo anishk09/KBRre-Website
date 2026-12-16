@@ -1,11 +1,12 @@
 'use client';
 
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
+import { useScrollLock } from '@/lib/use-scroll-lock';
 import type { Property } from '@/types/property';
 
 type DealRoomDrawerProps = {
@@ -15,95 +16,119 @@ type DealRoomDrawerProps = {
 
 export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
   const isOpen = Boolean(property);
+  const [mounted, setMounted] = useState(false);
+
+  // The last property stays rendered while the drawer slides out, so it never closes empty.
+  const [shown, setShown] = useState(property);
+  if (property && property !== shown) setShown(property);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => setMounted(true), []);
+  useScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      if (event.key !== 'Tab') return;
+
+      const focusable = panelRef.current?.querySelectorAll<HTMLElement>('a[href], button');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey ? active === first : active === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (!panelRef.current?.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    document.body.style.overflow = 'hidden';
+    const trigger = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus({ preventScroll: true });
+
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+      trigger?.focus({ preventScroll: true });
     };
   }, [isOpen, onClose]);
 
-  const metrics = property
+  const metrics = shown
     ? [
-        property.sqFt > 0
-          ? { label: 'Building Size', value: `${property.sqFt.toLocaleString()} sq ft` }
+        shown.sqFt > 0
+          ? { label: 'Building Size', value: `${shown.sqFt.toLocaleString()} sq ft` }
           : null,
-        property.status ? { label: 'Status', value: property.status } : null,
+        shown.status ? { label: 'Status', value: shown.status } : null,
       ].filter((metric): metric is { label: string; value: string } => metric !== null)
     : [];
 
-  return (
+  if (!mounted) return null;
+
+  // Portaled so the drawer sits above the sticky header instead of beneath it.
+  return createPortal(
     <div
       aria-hidden={!isOpen}
-      className={`fixed inset-0 z-50 transition-[visibility] duration-300 ${
-        isOpen ? 'visible' : 'pointer-events-none invisible'
+      className={`fixed inset-0 z-50 transition-[visibility] ${
+        isOpen ? 'visible duration-0' : 'pointer-events-none invisible duration-200'
       }`}
     >
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-brand-dark/60 backdrop-blur-sm transition-opacity duration-300 ${
-          isOpen ? 'opacity-100' : 'opacity-0'
+        className={`absolute inset-0 bg-brand-dark/60 backdrop-blur-sm transition-opacity ease-out-strong ${
+          isOpen ? 'opacity-100 duration-300' : 'opacity-0 duration-200'
         }`}
       />
 
       {/* Panel */}
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={property ? `Quick view of ${property.title}` : 'Quick view'}
-        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto border-l border-brand-dark/10 bg-white shadow-2xl transition-transform duration-300 ease-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        aria-label={shown ? `Quick view of ${shown.title}` : 'Quick view'}
+        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain border-l border-brand-dark/10 bg-white shadow-2xl transition-transform ease-drawer ${
+          isOpen ? 'translate-x-0 duration-300' : 'translate-x-full duration-200'
         }`}
       >
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close quick view"
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-none border border-brand-dark/10 bg-white text-brand-blue-dark transition-colors duration-300 hover:border-brand-gold hover:text-brand-gold"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-none border border-brand-dark/10 bg-white text-brand-blue-dark transition-colors duration-200 hover:border-brand-gold hover:text-brand-gold-ink"
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.5} stroke="currentColor" className="h-5 w-5" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
 
-        {property && (
+        {shown && (
           <>
             <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-brand-dark">
-              {property.imageUrl ? (
-                <>
-                  <Image
-                    src={property.imageUrl}
-                    alt={property.title}
-                    fill
-                    className="object-cover"
-                    sizes="448px"
-                    unoptimized
-                  />
-                  <div className="image-scrim" aria-hidden="true" />
-                </>
-              ) : (
-                <PropertyImageFallback type={property.type} />
-              )}
+              <PropertyPhoto
+                key={shown.id}
+                src={shown.imageUrl}
+                alt={shown.title}
+                type={shown.type}
+                sizes="448px"
+              />
             </div>
 
             <div className="flex flex-1 flex-col p-6 sm:p-8">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">
-                {property.type || 'Asset'}
+                {shown.type || 'Asset'}
               </p>
-              <h3 className="mt-2 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
-                {property.title}
+              <h3 className="mt-2 break-words font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
+                {shown.title}
               </h3>
               <p className="mt-2 text-sm text-brand-dark/60">
-                {[property.street, property.city, property.state].filter(Boolean).join(', ')}
+                {[shown.street, shown.city, shown.state].filter(Boolean).join(', ')}
               </p>
 
               {metrics.length > 0 && (
@@ -122,12 +147,12 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
               )}
 
               <div className="mt-auto flex flex-col gap-3 pt-8">
-                <Link href={buildPropertyInquiryUrl(property)} className="btn-primary w-full text-center">
+                <Link href={buildPropertyInquiryUrl(shown)} className="btn-primary w-full text-center">
                   Inquire About This Asset
                 </Link>
                 <Link
-                  href={`/properties/${property.id}`}
-                  className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-300 hover:text-brand-gold"
+                  href={`/properties/${shown.id}`}
+                  className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold-ink"
                 >
                   See Full Details
                 </Link>
@@ -136,6 +161,7 @@ export function DealRoomDrawer({ property, onClose }: DealRoomDrawerProps) {
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

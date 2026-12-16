@@ -13,7 +13,7 @@ export function MobileCtaBar({ href, label }: MobileCtaBarProps) {
       <div className="p-3">
         <a
           href={href}
-          className="block w-full rounded-none bg-brand-blue-dark py-4 text-center font-sans text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-brand-gold hover:text-brand-blue-dark active:scale-[0.97]"
+          className="btn-primary w-full py-4 text-center tracking-wide"
         >
           {label}
         </a>

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
@@ -31,11 +31,15 @@ export const metadata: Metadata = {
   description: siteConfig.brand.tagline,
 };
 
+export const viewport: Viewport = {
+  themeColor: '#0A0A0C',
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="min-h-screen w-full max-w-full overflow-x-hidden">
       <body
-        className={`${sans.variable} ${serif.variable} flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-brand-alabaster`}
+        className={`${sans.variable} ${serif.variable} flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-brand-alabaster`}
       >
         <a
           href="#main-content"

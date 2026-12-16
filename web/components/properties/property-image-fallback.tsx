@@ -49,14 +49,7 @@ export function PropertyImageFallback({ type, className = '' }: PropertyImageFal
 
   return (
     <div className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-brand-dark ${className}`}>
-      <div
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(197,168,128,0.9) 23px, rgba(197,168,128,0.9) 24px), repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(197,168,128,0.9) 23px, rgba(197,168,128,0.9) 24px)',
-        }}
-        aria-hidden="true"
-      />
+      <div className="blueprint-grid absolute inset-0 opacity-[0.08]" aria-hidden="true" />
       <div className="relative text-brand-gold/70">
         <Icon />
       </div>

@@ -46,7 +46,7 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
             name="name"
             required
             autoComplete="name"
-            className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+            className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-base sm:text-sm text-brand-dark outline-none transition-colors duration-200 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
           />
         </label>
 
@@ -59,20 +59,20 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
             name="email"
             required
             autoComplete="email"
-            className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+            className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-base sm:text-sm text-brand-dark outline-none transition-colors duration-200 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
           />
         </label>
       </div>
 
       <label className="block">
         <span className="text-xs font-semibold uppercase tracking-luxury text-brand-blue">
-          Phone <span className="normal-case tracking-normal text-brand-dark/50">(optional)</span>
+          Phone <span className="normal-case tracking-normal text-brand-dark/70">(optional)</span>
         </span>
         <input
           type="tel"
           name="phone"
           autoComplete="tel"
-          className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+          className="mt-2 w-full rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-base sm:text-sm text-brand-dark outline-none transition-colors duration-200 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
         />
       </label>
 
@@ -86,7 +86,7 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
             name="property"
             readOnly
             defaultValue={propertyTitle}
-            className="mt-2 w-full rounded-none border border-brand-blue/10 bg-brand-dark/5 px-4 py-3 text-sm text-brand-dark/80"
+            className="mt-2 w-full rounded-none border border-brand-blue/10 bg-brand-dark/5 px-4 py-3 text-base sm:text-sm text-brand-dark/80"
           />
           {propertyId && <input type="hidden" name="propertyId" value={propertyId} />}
         </label>
@@ -105,7 +105,7 @@ export function InquiryForm({ propertyId, propertyTitle }: InquiryFormProps) {
               ? `I would like to learn more about ${propertyTitle}.`
               : undefined
           }
-          className="mt-2 w-full resize-y rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-sm text-brand-dark outline-none transition-colors duration-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
+          className="mt-2 w-full resize-y rounded-none border border-brand-blue/15 bg-white px-4 py-3 text-base sm:text-sm text-brand-dark outline-none transition-colors duration-200 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/40"
         />
       </label>
 

@@ -3,8 +3,12 @@
 import NextImage, { type ImageProps } from 'next/image';
 import { useEffect, useState } from 'react';
 
-/** Brand image shown when a property photo fails to load. */
-export const IMAGE_FALLBACK_SRC = '/images/brand-placeholder.svg';
+/**
+ * Shown when a property photo fails to load (e.g. a broken or unreachable
+ * sheet URL). Matches PropertyImageFallback's "no photo yet" treatment so a
+ * missing photo looks the same whether the sheet field was empty or broken.
+ */
+export const IMAGE_FALLBACK_SRC = '/images/photography-pending.svg';
 
 /**
  * Drop-in replacement for next/image. If the source fails to load (for example a

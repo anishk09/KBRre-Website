@@ -1,7 +1,6 @@
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
 
-import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import { buildPropertyInquiryUrl } from '@/lib/contact-url';
 import type { Property } from '@/types/property';
 
@@ -37,7 +36,6 @@ export function PropertyCard({
       ? [property.street, property.city, property.state].filter(Boolean).join(', ')
       : [property.city, property.state].filter(Boolean).join(', ');
   const inquiryUrl = buildPropertyInquiryUrl(property);
-  const imageUrl = property.imageUrl?.trim() ?? '';
   const status = property.status?.trim() ?? '';
 
   const metadataChips = [
@@ -55,44 +53,35 @@ export function PropertyCard({
         className="group block"
         aria-label={`View listing for ${title}`}
       >
-        {imageUrl ? (
-          <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
-            <Image
-              src={imageUrl}
-              alt={title}
-              fill
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              unoptimized
-            />
-            <div
-              className="image-scrim"
-              aria-hidden="true"
-            />
-            {status && (
-              <span className="absolute left-4 top-4 rounded-none bg-white/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-luxury text-brand-blue-dark backdrop-blur-sm">
-                {status}
-              </span>
-            )}
-          </div>
-        ) : (
-          <PropertyImageFallback type={property.type} className="aspect-[4/3]" />
-        )}
+        <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <PropertyPhoto
+            src={property.imageUrl}
+            alt={title}
+            type={property.type}
+            className="object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+          {status && (
+            <span className="absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-none bg-white/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-luxury text-brand-blue-dark backdrop-blur-sm">
+              {status}
+            </span>
+          )}
+        </div>
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        {property.type && (
+        {(property.type || typeof index === 'number') && (
           <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold-ink sm:text-xs sm:tracking-luxury">
-            {typeof index === 'number' ? `${String(index + 1).padStart(2, '0')} / ` : ''}
-            {property.type}
+            {[typeof index === 'number' ? String(index + 1).padStart(2, '0') : '', property.type]
+              .filter(Boolean)
+              .join(' / ')}
           </p>
         )}
 
-        <h2 className="mt-2 font-serif text-xl font-medium leading-snug tracking-tight text-brand-blue-dark">
+        <h2 className="mt-2 break-words font-serif text-xl font-medium leading-snug tracking-tight text-brand-blue-dark">
           <Link
             href={`/properties/${property.id}`}
-            className="transition-colors duration-300 hover:text-brand-gold"
+            className="transition-colors duration-200 hover:text-brand-gold-ink"
           >
             {title}
           </Link>
@@ -118,7 +107,7 @@ export function PropertyCard({
             <button
               type="button"
               onClick={() => onQuickView(property)}
-              className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-300 hover:text-brand-gold"
+              className="text-center text-sm font-medium uppercase tracking-luxury text-brand-blue transition-colors duration-200 hover:text-brand-gold-ink"
             >
               Quick View
             </button>

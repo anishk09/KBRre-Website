@@ -38,7 +38,7 @@ export function Footer() {
               <p className="text-white/75">
                 <a
                   href={toTelHref(siteConfig.contact.phone)}
-                  className="tabular-nums text-white/75 transition-colors duration-300 hover:text-brand-gold focus-visible:ring-offset-brand-blue-dark"
+                  className="tabular-nums text-white/75 transition-colors duration-200 hover:text-brand-gold focus-visible:ring-offset-brand-blue-dark"
                 >
                   {siteConfig.contact.phone}
                 </a>
@@ -56,7 +56,7 @@ export function Footer() {
                   <li key={`${section.title}-${link.label}`}>
                     <Link
                       href={link.href}
-                      className="text-[15px] text-white/75 transition-colors duration-300 hover:text-brand-gold focus-visible:ring-offset-brand-blue-dark"
+                      className="text-[15px] text-white/75 transition-colors duration-200 hover:text-brand-gold focus-visible:ring-offset-brand-blue-dark"
                     >
                       {link.label}
                     </Link>
@@ -80,7 +80,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-[13px] text-white/50 transition-colors duration-300 hover:text-brand-gold focus-visible:ring-offset-brand-blue-dark"
+                      className="text-[13px] text-white/50 transition-colors duration-200 hover:text-brand-gold focus-visible:ring-offset-brand-blue-dark"
                     >
                       {link.label}
                     </Link>

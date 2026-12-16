@@ -1,8 +1,7 @@
 'use client';
 
-import Image from '@/components/ui/safe-image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import {
   buildPropertyMetrics,
@@ -16,7 +15,7 @@ import {
 } from '@/components/properties/catalog-filters';
 import { DealRoomDrawer } from '@/components/properties/deal-room-drawer';
 import { PropertyCard } from '@/components/properties/property-card';
-import { PropertyImageFallback } from '@/components/properties/property-image-fallback';
+import { PropertyPhoto } from '@/components/properties/property-photo';
 import { PROPERTIES_PAGE_INTRO } from '@/data/hero-copy';
 import type { Property, PropertyPortfolios } from '@/types/property';
 
@@ -46,7 +45,7 @@ function scrollToPipelineAnchor() {
     ? document.getElementById('pipeline')
     : document.querySelector('[data-pipeline-anchor]');
 
-  target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target?.scrollIntoView({ block: 'start' });
 }
 
 function usePipelineHashScroll() {
@@ -115,7 +114,11 @@ function MobilePropertySnapPanels({
 
   return (
     <>
-      <MobileSectionIntroPanel overline={overline} title={title} count={sorted.length} />
+      <MobileSectionIntroPanel
+        overline={overline}
+        title={title}
+        count={sorted.length}
+      />
       {sorted.map((property, index) => (
         <MobileImmersivePanel
           key={property.id}
@@ -144,7 +147,7 @@ export function MobilePortfolioSnapRail({ listings, properties }: PropertyPortfo
 
   if (!hasAnyListings) {
     return (
-      <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
+      <section className="flex h-full w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
         <p className="text-center font-sans text-sm text-white/70">
           No properties available in the current portfolio.
         </p>
@@ -158,6 +161,7 @@ export function MobilePortfolioSnapRail({ listings, properties }: PropertyPortfo
         overline="Portfolio"
         title="Properties"
         description={PROPERTIES_PAGE_INTRO}
+        count={commercial.length + residential.length}
       />
       <MobilePropertySnapPanels
         overline="Portfolio"
@@ -219,7 +223,6 @@ function buildResidentialLedgerMetrics(property: Property): ResidentialMetric[] 
 
 function ResidentialLedgerItem({ property, index }: { property: Property; index: number }) {
   const title = property.title?.trim() || 'Untitled Property';
-  const imageUrl = property.imageUrl?.trim() ?? '';
   const overline = [
     `${String(index + 1).padStart(2, '0')}`,
     property.type,
@@ -232,34 +235,25 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
   return (
     <Link
       href={`/properties/${property.id}`}
-      className="group flex flex-col items-start gap-6 py-8 transition-colors duration-300 hover:bg-brand-alabaster md:flex-row md:items-center md:gap-8"
+      className="group flex flex-col items-start gap-6 py-8 transition-colors duration-200 hover:bg-brand-alabaster md:flex-row md:items-center md:gap-8"
       aria-label={`View listing for ${title}`}
     >
       <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-none bg-neutral-100 md:h-36 md:w-56">
-        {imageUrl ? (
-          <>
-            <div className="absolute inset-0 animate-pulse bg-brand-dark-light" aria-hidden="true" />
-            <Image
-              src={imageUrl}
-              alt={title}
-              fill
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              sizes="(max-width: 768px) 100vw, 224px"
-              unoptimized
-            />
-          </>
-        ) : (
-          <PropertyImageFallback type={property.type} />
-        )}
-        <div className="image-scrim" aria-hidden="true" />
+        <PropertyPhoto
+          src={property.imageUrl}
+          alt={title}
+          type={property.type}
+          className="object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 224px"
+        />
       </div>
 
       <div className="min-w-0 flex-grow">
-        <h3 className="font-serif text-xl font-bold tracking-tight text-brand-blue-dark md:text-2xl">
+        <h3 className="break-words font-serif text-xl font-bold tracking-tight text-brand-blue-dark md:text-2xl">
           {title}
         </h3>
         {overline && (
-          <p className="mt-2 font-sans text-xs uppercase tracking-widest text-brand-dark/50">
+          <p className="mt-2 font-sans text-xs uppercase tracking-widest text-brand-dark/70">
             {overline}
           </p>
         )}
@@ -267,10 +261,10 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
 
       <div className="flex w-full shrink-0 flex-col md:w-auto md:items-end">
         {metrics.length > 0 && (
-          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4 md:text-right">
+          <div className="flex w-full flex-wrap gap-x-6 gap-y-3 md:justify-end md:text-right">
             {metrics.map(({ label, value }) => (
               <div key={label}>
-                <p className="text-[11px] font-semibold uppercase text-brand-gold">{label}</p>
+                <p className="text-[11px] font-semibold uppercase text-brand-gold-ink">{label}</p>
                 <p className="mt-0.5 font-sans text-sm font-medium tabular-nums text-brand-dark">
                   {value}
                 </p>
@@ -278,7 +272,7 @@ function ResidentialLedgerItem({ property, index }: { property: Property; index:
             ))}
           </div>
         )}
-        <span className="mt-4 text-sm font-semibold text-brand-blue-dark transition-colors group-hover:text-brand-gold md:mt-3">
+        <span className="mt-4 text-sm font-semibold text-brand-blue-dark transition-colors group-hover:text-brand-gold-ink md:mt-3">
           View Asset &rarr;
         </span>
       </div>
@@ -312,20 +306,20 @@ function MobileResidentialLedgerPanel({ properties }: { properties: Property[] }
   }
 
   return (
-    <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always flex-col overflow-hidden md:hidden">
+    <section className="flex h-full w-full max-w-full shrink-0 snap-start snap-always flex-col overflow-hidden md:hidden">
       <div className="shrink-0 border-b border-brand-dark/10 px-6 pb-6 pt-8">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold-ink">
           Portfolio
         </p>
         <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-brand-blue-dark">
           Residential Properties
         </h2>
-        <p className="mt-2 font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+        <p className="mt-2 font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/70">
           {sorted.length} {sorted.length === 1 ? 'Asset' : 'Assets'}
         </p>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-6 pb-20">
         <ResidentialLedgerList properties={sorted} />
       </div>
     </section>
@@ -350,7 +344,7 @@ function ResidentialPortfolioSection({
           {title}
         </h2>
         {safeProperties.length > 0 && (
-          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/70">
             {safeProperties.length} {safeProperties.length === 1 ? 'Asset' : 'Assets'}
           </p>
         )}
@@ -368,27 +362,18 @@ function ResidentialPortfolioSection({
 }
 
 function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
-  const imageSrc = project.imageUrl?.trim();
   const location = [project.city, project.state].filter(Boolean).join(', ');
 
   return (
-    <div className="group grid w-full grid-cols-1 gap-8 rounded-none border border-white/10 bg-brand-dark p-6 text-white transition-colors duration-300 hover:border-brand-gold/30 md:p-8 lg:grid-cols-12">
+    <div className="grid w-full grid-cols-1 gap-8 rounded-none border border-white/10 bg-brand-dark p-6 text-white md:p-8 lg:grid-cols-12">
       <div className="relative h-64 w-full overflow-hidden rounded-none border border-white/5 bg-brand-dark sm:h-96 lg:col-span-7">
-        {imageSrc ? (
-          <>
-            <Image
-              src={imageSrc}
-              alt={project.title}
-              fill
-              className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              unoptimized
-            />
-            <div className="image-scrim" aria-hidden="true" />
-          </>
-        ) : (
-          <PropertyImageFallback type={project.type} />
-        )}
+        <PropertyPhoto
+          src={project.imageUrl}
+          alt={project.title}
+          type={project.type}
+          className="object-contain"
+          sizes="(max-width: 1024px) 100vw, 58vw"
+        />
       </div>
 
       <div className="flex flex-col justify-between lg:col-span-5">
@@ -396,7 +381,7 @@ function DevelopmentPipelineProjectCard({ project }: { project: Property }) {
           <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
             FUTURE LOTS (FOR BUILDING ENVELOPE)
           </span>
-          <h3 className="mb-4 mt-2 font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
+          <h3 className="mb-4 mt-2 break-words font-serif text-2xl font-bold tracking-tight text-white md:text-3xl">
             {project.title}
           </h3>
           {project.description && (
@@ -446,7 +431,7 @@ function DevelopmentPipelineSection({ projects }: { projects: Property[] }) {
     <section id="pipeline" className="mt-16 w-full scroll-mt-24 md:mt-24">
       <div className="mb-8 flex items-baseline justify-between border-b border-brand-dark/10 pb-4">
         <h2 className="font-serif text-3xl font-bold text-brand-blue-dark">Development Pipeline</h2>
-        <span className="font-sans text-sm uppercase tracking-wider text-brand-dark/50 tabular-nums">
+        <span className="font-sans text-sm uppercase tracking-wider text-brand-dark/70 tabular-nums">
           {projects.length} {projects.length === 1 ? 'Project' : 'Projects'}
         </span>
       </div>
@@ -468,7 +453,7 @@ function MobileDevelopmentPipelinePanel({ projects }: { projects: Property[] }) 
   return (
     <section
       data-pipeline-anchor
-      className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always scroll-mt-24 flex-col overflow-hidden bg-brand-blue-dark md:hidden"
+      className="flex h-full w-full max-w-full shrink-0 snap-start snap-always scroll-mt-24 flex-col overflow-hidden bg-brand-blue-dark md:hidden"
     >
       <div className="shrink-0 border-b border-white/10 px-6 pb-6 pt-8">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-gold">
@@ -482,7 +467,7 @@ function MobileDevelopmentPipelinePanel({ projects }: { projects: Property[] }) 
         </p>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-8 pt-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-6">
         <div className="flex w-full flex-col gap-6">
           {projects.map((project) => (
             <DevelopmentPipelineProjectCard key={project.id} project={project} />
@@ -531,7 +516,7 @@ export function MobilePipelineSnapRail({ projects }: { projects?: Property[] }) 
 
   if (safeProjects.length === 0) {
     return (
-      <section className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
+      <section className="flex h-full w-full max-w-full shrink-0 snap-start snap-always items-center justify-center overflow-x-hidden bg-brand-blue-dark px-6 md:hidden">
         <p className="text-center font-sans text-sm text-white/70">
           No development pipeline projects available yet.
         </p>
@@ -549,9 +534,9 @@ export function MobilePipelineSnapRail({ projects }: { projects?: Property[] }) 
       {safeProjects.map((property, index) => (
         <section
           key={property.id}
-          className="flex h-[100dvh] w-full max-w-full shrink-0 snap-start snap-always items-center overflow-x-hidden px-6 py-10 md:hidden"
+          className="flex h-full w-full max-w-full shrink-0 snap-start snap-always overflow-x-hidden px-6 pb-28 pt-6 md:hidden"
         >
-          <div className="w-full">
+          <div className="my-auto w-full">
             <PropertyCard property={property} locationFields="full-address" index={index} />
           </div>
         </section>
@@ -580,7 +565,7 @@ function PortfolioSection({
           {title}
         </h2>
         {safeProperties.length > 0 && (
-          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/50">
+          <p className="font-serif text-xs font-semibold uppercase tracking-luxury tabular-nums text-brand-dark/70">
             {safeProperties.length} {safeProperties.length === 1 ? 'Asset' : 'Assets'}
           </p>
         )}
@@ -612,6 +597,7 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
   const [selectedMarket, setSelectedMarket] = useState(CATALOG_FILTER_ALL);
   const [selectedAssetClass, setSelectedAssetClass] = useState(CATALOG_FILTER_ALL);
   const [quickViewProperty, setQuickViewProperty] = useState<Property | null>(null);
+  const closeQuickView = useCallback(() => setQuickViewProperty(null), []);
 
   const filterableProperties = useMemo(
     () => [...commercialList, ...residentialList],
@@ -676,7 +662,7 @@ export function PropertyPortfolioGrid({ listings, properties }: PropertyPortfoli
       />
       <DevelopmentPipelineSection projects={pipelineList} />
 
-      <DealRoomDrawer property={quickViewProperty} onClose={() => setQuickViewProperty(null)} />
+      <DealRoomDrawer property={quickViewProperty} onClose={closeQuickView} />
     </div>
   );
 }
